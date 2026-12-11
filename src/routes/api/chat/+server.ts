@@ -105,8 +105,8 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 			return json({
 				reply:
 					lang === 'en'
-						? "Hello! I am Hisyam'AI. The assistant is ready, but GEMINI_API_KEY is not configured on the server yet."
-						: "Halo! Saya Hisyam'AI. Asisten ini sudah siap beroperasi, namun GEMINI_API_KEY belum dikonfigurasi di file .env server.",
+						? "Hello! I am Nesya'AI. The assistant is ready, but GEMINI_API_KEY is not configured on the server yet."
+						: "Halo! Saya Nesya'AI. Asisten ini sudah siap beroperasi, namun GEMINI_API_KEY belum dikonfigurasi di file .env server.",
 				configured: false
 			});
 		}

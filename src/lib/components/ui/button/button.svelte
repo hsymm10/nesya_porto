@@ -4,29 +4,43 @@
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
 	export const buttonVariants = tv({
-		base: "focus-visible:ring-ring focus-visible:ring-offset-background aria-invalid:ring-destructive/30 aria-invalid:border-destructive rounded-none border-2 border-border font-mono font-bold uppercase tracking-wider shadow-neo-sm hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-neo active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:ring-2 focus-visible:ring-offset-2 aria-invalid:ring-2 [&_svg:not([class*='size-'])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-[transform,box-shadow,background-color] duration-120 ease-out outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+		base: "inline-flex shrink-0 items-center justify-center gap-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all outline-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 cursor-pointer select-none",
 		variants: {
 			variant: {
-				default: 'bg-primary text-primary-foreground hover:bg-neo-lime-hover',
-				secondary: 'bg-secondary text-secondary-foreground hover:bg-neo-violet-hover',
-				accent: 'bg-accent text-accent-foreground hover:bg-neo-pink-hover',
+				default:
+					'bg-[#FFD928] text-[#111111] border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111]',
+				popYellow:
+					'bg-[#FFD928] text-[#111111] border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111]',
+				popPink:
+					'bg-[#F36DAF] text-[#111111] border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111]',
+				popBlue:
+					'bg-[#1261F3] text-white border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111]',
+				popGreen:
+					'bg-[#43D9A0] text-[#111111] border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111]',
+				popCream:
+					'bg-[#FFF6E5] text-[#111111] border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111]',
+				popOutline:
+					'bg-white text-[#111111] border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111]',
+				secondary:
+					'bg-[#1261F3] text-white border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111]',
+				accent:
+					'bg-[#F36DAF] text-[#111111] border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111]',
 				outline:
-					'bg-card text-card-foreground hover:bg-neo-surface-subtle aria-expanded:bg-neo-surface-subtle',
-				ghost:
-					'border-transparent shadow-none hover:border-border hover:bg-neo-surface-subtle hover:shadow-neo-sm hover:translate-x-0 hover:translate-y-0 active:translate-x-0 active:translate-y-0',
-				destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
-				link: 'border-transparent shadow-none text-foreground underline-offset-4 hover:underline hover:translate-x-0 hover:translate-y-0 hover:shadow-none active:translate-x-0 active:translate-y-0'
+					'bg-[#FFF6E5] text-[#111111] border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111]',
+				destructive:
+					'bg-[#EF4444] text-white border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111]',
+				ghost: 'border-transparent shadow-none hover:bg-black/5 hover:text-black',
+				link: 'text-[#111111] underline-offset-4 hover:underline'
 			},
 			size: {
-				default:
-					'min-h-9 gap-2 px-4 py-2 text-xs has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3',
-				xs: "min-h-6 gap-1 px-2 py-1 text-[0.6875rem] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-				sm: 'min-h-8 gap-1.5 px-3 py-1.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
-				lg: 'min-h-11 gap-2 px-5 py-2.5 text-sm has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4',
-				icon: 'size-9',
-				'icon-xs': "size-6 [&_svg:not([class*='size-'])]:size-3",
-				'icon-sm': 'size-8',
-				'icon-lg': 'size-10'
+				default: 'h-10 px-5 py-2',
+				xs: 'h-7 px-2.5 text-xs rounded-md',
+				sm: 'h-8 px-3 text-xs rounded-lg',
+				lg: 'h-12 px-7 text-base rounded-2xl',
+				icon: 'size-10 rounded-full',
+				'icon-xs': 'size-6 rounded-full',
+				'icon-sm': 'size-8 rounded-full',
+				'icon-lg': 'size-12 rounded-full'
 			}
 		},
 		defaultVariants: {
@@ -60,7 +74,6 @@
 </script>
 
 {#if href}
-	<!-- eslint-disable svelte/no-navigation-without-resolve -->
 	<a
 		bind:this={ref}
 		data-slot="button"
@@ -73,7 +86,6 @@
 	>
 		{@render children?.()}
 	</a>
-	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 {:else}
 	<button
 		bind:this={ref}

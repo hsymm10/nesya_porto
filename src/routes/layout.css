@@ -4,606 +4,214 @@
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/jetbrains-mono';
 
-@custom-variant dark (&:is(.dark *));
+@theme {
+	--color-electric-blue: #1261F3;
+	--color-bright-yellow: #FFD928;
+	--color-pop-pink: #F36DAF;
+	--color-mint-green: #43D9A0;
+	--color-pop-cream: #FFF6E5;
+	--color-deep-navy: #092E91;
+	--color-pop-black: #111111;
 
-/* ==========================================================================
-   RETRO TANGERINE × SOFT PISTACHO × RETRO GREEN DESIGN TOKENS
-   Inspired by the uploaded 3-color retro palette:
-   - Background & Surfaces: Soft Pistacho (#E9E8CA), Creamy Pistacho (#F4F3DF)
-   - Accents: Tangerine (#FE7A25), Retro Green (#006732)
-   - Structural: Crisp 2px-3px Deep Forest Ink (#0F2116) Borders, Hard Shadows
-   ========================================================================== */
+	--color-accent-cyan: #38BDF8;
+	--color-accent-purple: #C084FC;
+	--color-accent-orange: #FB923C;
+
+	--font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+	--font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', monospace;
+
+	--shadow-pop-sm: 2px 2px 0px #111111;
+	--shadow-pop: 3px 3px 0px #111111;
+	--shadow-pop-md: 4px 4px 0px #111111;
+	--shadow-pop-lg: 6px 6px 0px #111111;
+	--shadow-pop-xl: 8px 8px 0px #111111;
+}
 
 :root {
-	/* Navigation Dimensions & Scrollytelling Gap */
-	--nav-h: 4.25rem;
-	--nav-gap: 1.5rem;
+	/* Semantic Theme Variables */
+	--background: #FFF6E5;
+	--foreground: #111111;
 
-	/* Tier 1: Literal Palette Tokens */
-	--retro-tangerine: #fe7a25;
-	--retro-tangerine-hover: #e56817;
-	--retro-pistacho: #e9e8ca;
-	--retro-green: #006732;
-	--retro-green-hover: #005228;
-	--retro-green-text: #006732;
-	--retro-tangerine-text: #b84a05;
+	--card: #FFF6E5;
+	--card-foreground: #111111;
 
-	--neo-black: #0f2116;
-	--neo-white: #f5f4e4;
-	--neo-canvas: var(--retro-pistacho);
-	--neo-surface: #f4f3df;
-	--neo-surface-subtle: #e0dfbc;
-	--neo-surface-muted: #d3d1a9;
-	--neo-ink: #0f2116;
-	--neo-ink-muted: #394d3f;
+	--popover: #FFF6E5;
+	--popover-foreground: #111111;
 
-	/* Brand / Accent Color Slots mapped to Tangerine & Retro Green */
-	--neo-lime: var(--retro-tangerine);
-	--neo-lime-hover: var(--retro-tangerine-hover);
-	--neo-violet: var(--retro-green);
-	--neo-violet-hover: var(--retro-green-hover);
-	--neo-pink: var(--retro-tangerine);
-	--neo-pink-hover: var(--retro-tangerine-hover);
-	--neo-amber: var(--retro-tangerine);
-	--neo-sky: #2d8a5b;
+	--primary: #FFD928;
+	--primary-foreground: #111111;
 
-	/* Tier 1: Geometry, Borders & Hard Shadows */
-	--neo-border-width: 2px;
-	--neo-border-width-thick: 3px;
-	--neo-border-color: var(--neo-black);
-	--neo-shadow-color: var(--neo-black);
-	--neo-radius: 0px;
+	--secondary: #1261F3;
+	--secondary-foreground: #FFFFFF;
 
-	--neo-shadow-sm: 2px 2px 0px 0px var(--neo-shadow-color);
-	--neo-shadow: 4px 4px 0px 0px var(--neo-shadow-color);
-	--neo-shadow-md: 6px 6px 0px 0px var(--neo-shadow-color);
-	--neo-shadow-lg: 8px 8px 0px 0px var(--neo-shadow-color);
-	--neo-shadow-lime: 6px 6px 0px 0px var(--retro-tangerine);
-	--neo-shadow-pink: 6px 6px 0px 0px var(--retro-tangerine);
-	--neo-shadow-violet: 6px 6px 0px 0px var(--retro-green);
+	--accent: #F36DAF;
+	--accent-foreground: #111111;
 
-	/* Tier 1: Grid Pattern Tokens */
-	--neo-grid-size: 24px;
-	--neo-grid-line: rgb(0 103 50 / 0.09);
-	--neo-grid-line-on-violet: rgb(233 232 202 / 0.16);
-	--neo-grid-line-on-accent: rgb(233 232 202 / 0.25);
+	--success: #43D9A0;
+	--success-foreground: #111111;
 
-	/* Tier 2: Semantic shadcn-svelte Tokens */
-	--radius: var(--neo-radius);
-	--background: var(--neo-canvas);
-	--foreground: var(--neo-ink);
-	--card: var(--neo-surface);
-	--card-foreground: var(--neo-ink);
-	--popover: var(--neo-surface);
-	--popover-foreground: var(--neo-ink);
-	--primary: var(--retro-tangerine);
-	--primary-foreground: var(--neo-black);
-	--secondary: var(--retro-green);
-	--secondary-foreground: var(--retro-pistacho);
-	--accent: var(--retro-tangerine);
-	--accent-foreground: var(--neo-black);
-	--muted: var(--neo-surface-muted);
-	--muted-foreground: var(--neo-ink-muted);
-	--destructive: #c83e2b;
-	--destructive-foreground: var(--neo-white);
-	--border: var(--neo-border-color);
-	--input: var(--neo-border-color);
-	--ring: var(--retro-green);
+	--muted: #FFF0D4;
+	--muted-foreground: #4B5563;
 
-	/* Chart & Data Tokens */
-	--chart-1: var(--retro-tangerine);
-	--chart-2: var(--retro-green);
-	--chart-3: var(--retro-pistacho);
-	--chart-4: #e56817;
-	--chart-5: #2d8a5b;
+	--destructive: #EF4444;
+	--destructive-foreground: #FFFFFF;
 
-	/* Sidebar Tokens */
-	--sidebar: var(--neo-surface);
-	--sidebar-foreground: var(--neo-ink);
-	--sidebar-primary: var(--retro-tangerine);
-	--sidebar-primary-foreground: var(--neo-black);
-	--sidebar-accent: var(--retro-green);
-	--sidebar-accent-foreground: var(--retro-pistacho);
-	--sidebar-border: var(--neo-border-color);
-	--sidebar-ring: var(--retro-green);
+	--border: #111111;
+	--input: #111111;
+	--ring: #1261F3;
+
+	--radius: 0.75rem;
 
 	color-scheme: light;
 }
 
-.dark {
-	--retro-green-text: #62b886;
-	--retro-tangerine-text: #ff944d;
-
-	--neo-canvas: #0d1d14;
-	--neo-surface: #13271c;
-	--neo-surface-subtle: #193324;
-	--neo-surface-muted: #21402e;
-	--neo-ink: #e9e8ca;
-	--neo-ink-muted: #c2c1a4;
-	--neo-border-color: #e9e8ca;
-	--neo-shadow-color: #050d08;
-	--neo-grid-line: rgb(233 232 202 / 0.08);
-	--neo-grid-line-on-violet: rgb(233 232 202 / 0.16);
-
-	--neo-shadow-sm: 2px 2px 0px 0px var(--neo-shadow-color);
-	--neo-shadow: 4px 4px 0px 0px var(--neo-shadow-color);
-	--neo-shadow-md: 6px 6px 0px 0px var(--neo-shadow-color);
-	--neo-shadow-lg: 8px 8px 0px 0px var(--neo-shadow-color);
-
-	--background: var(--neo-canvas);
-	--foreground: var(--neo-ink);
-	--card: var(--neo-surface);
-	--card-foreground: var(--neo-ink);
-	--popover: var(--neo-surface);
-	--popover-foreground: var(--neo-ink);
-	--primary: var(--retro-tangerine);
-	--primary-foreground: var(--neo-black);
-	--secondary: var(--retro-green);
-	--secondary-foreground: var(--retro-pistacho);
-	--accent: var(--retro-tangerine);
-	--accent-foreground: var(--neo-black);
-	--muted: var(--neo-surface-muted);
-	--muted-foreground: var(--neo-ink-muted);
-	--border: var(--neo-border-color);
-	--input: var(--neo-border-color);
-	--ring: var(--retro-tangerine);
-
-	--sidebar: var(--neo-surface);
-	--sidebar-foreground: var(--neo-ink);
-	--sidebar-border: var(--neo-border-color);
-
-	color-scheme: dark;
+/* Base typography & resets */
+html {
+	font-family: var(--font-body);
+	color: #111111;
+	background-color: #FFF6E5;
+	scroll-behavior: smooth;
 }
 
-@media (max-width: 639px) {
-	:root {
-		--nav-h: 3.75rem;
-		--nav-gap: 0.75rem;
-	}
+body {
+	margin: 0;
+	padding: 0;
+	overflow-x: hidden;
 }
 
-@theme inline {
-	/* Typography */
-	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
-	--font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-	--font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
-
-	/* Sharp Neobrutalist Radii */
-	--radius-xs: 0px;
-	--radius-sm: 0px;
-	--radius-md: 0px;
-	--radius-lg: 0px;
-	--radius-xl: 0px;
-
-	/* Semantic shadcn Colors */
-	--color-background: var(--background);
-	--color-foreground: var(--foreground);
-	--color-card: var(--card);
-	--color-card-foreground: var(--card-foreground);
-	--color-popover: var(--popover);
-	--color-popover-foreground: var(--popover-foreground);
-	--color-primary: var(--primary);
-	--color-primary-foreground: var(--primary-foreground);
-	--color-secondary: var(--secondary);
-	--color-secondary-foreground: var(--secondary-foreground);
-	--color-accent: var(--accent);
-	--color-accent-foreground: var(--accent-foreground);
-	--color-muted: var(--muted);
-	--color-muted-foreground: var(--muted-foreground);
-	--color-destructive: var(--destructive);
-	--color-destructive-foreground: var(--destructive-foreground);
-	--color-border: var(--border);
-	--color-input: var(--input);
-	--color-ring: var(--ring);
-
-	/* Named Neobrutalist Palette Utilities */
-	--color-neo-black: var(--neo-black);
-	--color-neo-white: var(--neo-white);
-	--color-neo-canvas: var(--neo-canvas);
-	--color-neo-surface: var(--neo-surface);
-	--color-neo-surface-subtle: var(--neo-surface-subtle);
-	--color-neo-surface-muted: var(--neo-surface-muted);
-	--color-neo-lime: var(--neo-lime);
-	--color-neo-lime-hover: var(--neo-lime-hover);
-	--color-neo-violet: var(--neo-violet);
-	--color-neo-violet-hover: var(--neo-violet-hover);
-	--color-neo-pink: var(--neo-pink);
-	--color-neo-pink-hover: var(--neo-pink-hover);
-	--color-neo-amber: var(--neo-amber);
-	--color-neo-sky: var(--neo-sky);
-
-	/* Hard Offset Shadows */
-	--shadow-neo-sm: var(--neo-shadow-sm);
-	--shadow-neo: var(--neo-shadow);
-	--shadow-neo-md: var(--neo-shadow-md);
-	--shadow-neo-lg: var(--neo-shadow-lg);
-	--shadow-neo-lime: var(--neo-shadow-lime);
-	--shadow-neo-pink: var(--neo-shadow-pink);
-	--shadow-neo-violet: var(--neo-shadow-violet);
-
-	/* Chart & Sidebar */
-	--color-chart-1: var(--chart-1);
-	--color-chart-2: var(--chart-2);
-	--color-chart-3: var(--chart-3);
-	--color-chart-4: var(--chart-4);
-	--color-chart-5: var(--chart-5);
-	--color-sidebar: var(--sidebar);
-	--color-sidebar-foreground: var(--sidebar-foreground);
-	--color-sidebar-primary: var(--sidebar-primary);
-	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-	--color-sidebar-accent: var(--sidebar-accent);
-	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-	--color-sidebar-border: var(--sidebar-border);
-	--color-sidebar-ring: var(--sidebar-ring);
-}
-
-@layer base {
-	*,
-	*::before,
-	*::after {
-		box-sizing: border-box;
-	}
-
-	html {
-		overflow-x: clip;
-		max-width: 100%;
-		-webkit-text-size-adjust: 100%;
-		text-size-adjust: 100%;
-	}
-
-	html,
-	body {
-		cursor:
-			url('../lib/assets/pointer.cur') 0 0,
-			auto;
-	}
-
-	body {
-		overflow-x: clip;
-		width: 100%;
-		max-width: 100%;
-		min-width: 320px;
-		background-color: var(--background);
-		color: var(--foreground);
-		font-family: var(--font-sans);
-		line-height: 1.6;
-		text-align: start;
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-		overflow-wrap: break-word;
-	}
-
-	h1,
-	h2,
-	h3,
-	h4 {
-		font-family: var(--font-display);
-		text-wrap: balance;
-		overflow-wrap: break-word;
-	}
-
-	p,
-	span,
-	a,
-	li {
-		overflow-wrap: break-word;
-	}
-
-	img,
-	video,
-	canvas,
-	svg {
-		max-width: 100%;
-	}
-
-	button:not(:disabled),
-	[role='button']:not([aria-disabled='true']),
-	a[href] {
-		cursor:
-			url('../lib/assets/pointer.cur') 0 0,
-			pointer;
-	}
+h1, h2, h3, h4, h5, h6, .font-display {
+	font-family: var(--font-display);
+	letter-spacing: -0.02em;
 }
 
 /* ==========================================================================
-   NEOBRUTALISM PATTERN & SURFACE UTILITIES
+   POP ART CREATIVE FACTORY UTILITIES & SHADOWS
    ========================================================================== */
 
-@layer utilities {
-	.neo-box {
-		border: var(--neo-border-width) solid var(--border);
-		box-shadow: var(--neo-shadow);
-	}
-
-	.neo-box-sm {
-		border: var(--neo-border-width) solid var(--border);
-		box-shadow: var(--neo-shadow-sm);
-	}
-
-	.neo-box-lg {
-		border: var(--neo-border-width-thick) solid var(--border);
-		box-shadow: var(--neo-shadow-lg);
-	}
-
-	.neo-press {
-		transition:
-			transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
-			box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
-			background-color 120ms ease;
-	}
-
-	.neo-press:hover:not(:disabled) {
-		transform: translate(-2px, -2px);
-		box-shadow: var(--neo-shadow-md);
-	}
-
-	.neo-press:active:not(:disabled) {
-		transform: translate(2px, 2px);
-		box-shadow: none;
-	}
-
-	.neo-grid-bg {
-		background-color: var(--card);
-		background-image:
-			linear-gradient(to right, var(--neo-grid-line) 1px, transparent 1px),
-			linear-gradient(to bottom, var(--neo-grid-line) 1px, transparent 1px);
-		background-size: var(--neo-grid-size) var(--neo-grid-size);
-	}
-
-	.neo-grid-violet-bg {
-		background-color: var(--neo-violet);
-		background-image:
-			linear-gradient(to right, var(--neo-grid-line-on-violet) 1px, transparent 1px),
-			linear-gradient(to bottom, var(--neo-grid-line-on-violet) 1px, transparent 1px);
-		background-size: var(--neo-grid-size) var(--neo-grid-size);
-	}
-
-	.neo-grid-accent-bg {
-		background-color: var(--accent);
-		background-image:
-			linear-gradient(to right, var(--neo-grid-line-on-accent) 1px, transparent 1px),
-			linear-gradient(to bottom, var(--neo-grid-line-on-accent) 1px, transparent 1px);
-		background-size: var(--neo-grid-size) var(--neo-grid-size);
-	}
+.border-pop {
+	border: 2.5px solid #111111;
 }
 
-@keyframes neo-marquee-scroll {
-	from {
-		transform: translateX(0);
-	}
-	to {
-		transform: translateX(-50%);
-	}
+.border-pop-thick {
+	border: 3.5px solid #111111;
 }
 
-.neo-marquee-track {
-	display: flex;
-	width: max-content;
-	will-change: transform;
-
-	@media (prefers-reduced-motion: no-preference) {
-		animation: neo-marquee-scroll 80s linear infinite;
-	}
+.shadow-pop-sm {
+	box-shadow: 2px 2px 0px #111111;
 }
 
-.neo-marquee:hover .neo-marquee-track,
-.neo-marquee:focus-within .neo-marquee-track,
-.neo-marquee[data-paused='true'] .neo-marquee-track {
-	animation-play-state: paused;
+.shadow-pop {
+	box-shadow: 3px 3px 0px #111111;
 }
 
-/* Support Windows High Contrast / Forced Colors Mode */
-@media (forced-colors: active) {
-	.neo-box,
-	.neo-box-sm,
-	.neo-box-lg {
-		border-color: CanvasText;
-		box-shadow: none;
-	}
+.shadow-pop-md {
+	box-shadow: 4px 4px 0px #111111;
 }
 
-/* ==========================================================================
-   PRINT STYLES FOR PORTFOLIO & RESUME PDF GENERATION
-   Ensures the printout / PDF export faithfully captures the neubrutalist
-   retro design tokens, removes web-only artifacts, avoids awkward breaks,
-   and presents clean readable content.
-   ========================================================================== */
-@media print {
-	@page {
-		size: A4;
-		margin: 10mm 10mm;
-	}
+.shadow-pop-lg {
+	box-shadow: 6px 6px 0px #111111;
+}
 
-	*,
-	*::before,
-	*::after {
-		-webkit-print-color-adjust: exact !important;
-		print-color-adjust: exact !important;
-	}
+.shadow-pop-xl {
+	box-shadow: 8px 8px 0px #111111;
+}
 
-	html,
-	body {
-		background-color: var(--neo-canvas) !important;
-		color: var(--neo-ink) !important;
-		font-size: 11px !important;
-		line-height: 1.4 !important;
-		overflow: visible !important;
-	}
+.pop-btn {
+	border: 2.5px solid #111111;
+	box-shadow: 3px 3px 0px #111111;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
 
-	/* Hide loading screen, pointers, interactive drag badges, dialogs, and web-only tools */
-	[role='status'][aria-live='polite'],
-	.loading-screen,
-	#custom-pointer,
-	[data-hero-sticker],
-	dialog,
-	.fixed.inset-0.z-50,
-	.neo-marquee[data-paused],
-	header nav,
-	header button,
-	header [aria-label*='language'],
-	button[aria-label*='Select'],
-	.pointer-events-none.absolute,
-	[data-craft-hint],
-	[data-skills-track] button {
-		display: none !important;
-	}
+.pop-btn:hover {
+	transform: translate(-1px, -1px);
+	box-shadow: 4px 4px 0px #111111;
+}
 
-	/* Static header */
-	header.sticky {
-		position: static !important;
-		border-bottom: 2px solid var(--border) !important;
-		background-color: var(--card) !important;
-		padding: 6px 0 !important;
-	}
+.pop-btn:active {
+	transform: translate(2px, 2px);
+	box-shadow: 1px 1px 0px #111111;
+}
 
-	/* 2-column hero side by side in print */
-	section[data-hero-section] > div.grid {
-		display: grid !important;
-		grid-template-columns: 7fr 5fr !important;
-		gap: 24px !important;
-		align-items: start !important;
-		padding-top: 12px !important;
-		padding-bottom: 20px !important;
-	}
+/* Caution Hazard Stripes */
+.caution-stripes {
+	background: repeating-linear-gradient(
+		-45deg,
+		#FFD928,
+		#FFD928 14px,
+		#111111 14px,
+		#111111 28px
+	);
+}
 
-	section[data-hero-section] [data-hero-copy] {
-		grid-column: 1 / 2 !important;
-	}
+.caution-stripes-sm {
+	background: repeating-linear-gradient(
+		-45deg,
+		#FFD928,
+		#FFD928 8px,
+		#111111 8px,
+		#111111 16px
+	);
+}
 
-	section[data-hero-section] .lg\:col-span-5 {
-		grid-column: 2 / 3 !important;
-	}
+.caution-stripes-pink {
+	background: repeating-linear-gradient(
+		-45deg,
+		#F36DAF,
+		#F36DAF 10px,
+		#111111 10px,
+		#111111 20px
+	);
+}
 
-	section[data-hero-section] [data-hero-lanyard] {
-		height: auto !important;
-		max-height: 400px !important;
-		padding: 16px !important;
-	}
+/* Halftone Comic Dots Patterns */
+.comic-dots {
+	background-image: radial-gradient(#111111 1.2px, transparent 1.2px);
+	background-size: 16px 16px;
+}
 
-	section[data-hero-section] [data-hero-lanyard] img {
-		max-height: 320px !important;
-	}
+.comic-dots-light {
+	background-image: radial-gradient(rgba(17, 17, 17, 0.12) 1.5px, transparent 1.5px);
+	background-size: 14px 14px;
+}
 
-	/* Skills: clean horizontal badges wrap */
-	#skills {
-		break-inside: avoid !important;
-		page-break-inside: avoid !important;
-	}
+.comic-dots-blue {
+	background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+	background-size: 14px 14px;
+}
 
-	#skills > div {
-		display: flex !important;
-		flex-direction: column !important;
-		align-items: stretch !important;
-	}
+.comic-dots-pink {
+	background-image: radial-gradient(rgba(255, 255, 255, 0.25) 1.5px, transparent 1.5px);
+	background-size: 14px 14px;
+}
 
-	#skills [data-skills-label] {
-		border-left: none !important;
-		border-right: none !important;
-		border-bottom: 2px solid var(--border) !important;
-		padding: 6px 16px !important;
-		display: flex !important;
-		flex-direction: row !important;
-		justify-content: space-between !important;
-		align-items: center !important;
-		width: 100% !important;
-	}
+/* Retro Glass Dome Specular Reflection */
+.dome-reflection {
+	background: linear-gradient(
+		135deg,
+		rgba(255, 255, 255, 0.7) 0%,
+		rgba(255, 255, 255, 0.2) 40%,
+		rgba(255, 255, 255, 0) 65%
+	);
+}
 
-	#skills button[data-skills-toggle] {
-		display: none !important;
-	}
+/* Custom Scrollbar for Factory Vibe */
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
 
-	#skills [data-skills-track] {
-		display: block !important;
-		overflow: visible !important;
-		width: 100% !important;
-	}
+::-webkit-scrollbar-track {
+	background: #FFF6E5;
+	border-left: 2px solid #111111;
+}
 
-	#skills .neo-marquee-track {
-		display: block !important;
-		animation: none !important;
-		transform: none !important;
-		width: 100% !important;
-	}
+::-webkit-scrollbar-thumb {
+	background: #FFD928;
+	border: 2px solid #111111;
+	border-radius: 4px;
+}
 
-	#skills ul {
-		display: flex !important;
-		flex-wrap: wrap !important;
-		gap: 6px !important;
-		padding: 10px 16px !important;
-		width: 100% !important;
-	}
-
-	#skills ul li {
-		display: inline-flex !important;
-		padding: 4px 8px !important;
-		flex-direction: row !important;
-		align-items: center !important;
-		gap: 6px !important;
-		border: 1.5px solid var(--border) !important;
-		background: var(--card) !important;
-		box-shadow: 1.5px 1.5px 0px 0px var(--neo-black) !important;
-	}
-
-	#skills ul li svg {
-		width: 14px !important;
-		height: 14px !important;
-	}
-
-	#skills ul li span {
-		font-size: 10px !important;
-	}
-
-	#skills ul li[aria-hidden='true'],
-	#skills .neo-marquee-track > div[aria-hidden='true'] {
-		display: none !important;
-	}
-
-	/* Section breaks */
-	section,
-	article,
-	#projects,
-	#experience,
-	#certifications,
-	#gallery,
-	.craft-section,
-	[data-gallery-stage],
-	footer {
-		break-inside: avoid !important;
-		page-break-inside: avoid !important;
-	}
-
-	/* Disable sticky and massive scroll-trigger heights */
-	.sticky {
-		position: static !important;
-	}
-
-	.craft-section {
-		height: auto !important;
-	}
-
-	.craft-section > div {
-		min-height: auto !important;
-		padding: 12px 0 !important;
-	}
-
-	/* Clean headers */
-	h1,
-	h2,
-	h3,
-	h4 {
-		break-after: avoid !important;
-		page-break-after: avoid !important;
-	}
-
-	/* Ensure crisp borders and shadow in print */
-	.border-2,
-	.border {
-		border-color: var(--neo-black) !important;
-	}
-
-	.shadow-neo,
-	.shadow-neo-sm,
-	.shadow-neo-lg {
-		box-shadow: 2px 2px 0px 0px var(--neo-black) !important;
-	}
+::-webkit-scrollbar-thumb:hover {
+	background: #F36DAF;
 }
