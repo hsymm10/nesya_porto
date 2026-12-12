@@ -331,10 +331,10 @@
 							<!-- Badges on top corners of frame -->
 							<div class="w-full flex items-center justify-between mb-2">
 								<span class="bg-[#FFD91A] text-[#111111] border-[1.5px] border-[#111111] rounded-md px-2 py-0.5 text-[10px] font-mono font-black shadow-[1px_1px_0px_#111111]">
-									DEV
+									WEB
 								</span>
 								<span class="bg-[#3DE8A8] text-[#111111] border-[1.5px] border-[#111111] rounded-md px-2 py-0.5 text-[10px] font-mono font-black shadow-[1px_1px_0px_#111111]">
-									RPL
+									QA
 								</span>
 							</div>
 
@@ -347,6 +347,11 @@
 									loading="eager"
 								/>
 							</div>
+
+							<!-- Small Yellow Cursor Accent at bottom-right of pink frame -->
+							<svg class="absolute bottom-2 right-3 w-6 h-6 drop-shadow-[1.5px_1.5px_0px_#111111] pointer-events-none" viewBox="0 0 24 24" fill="none">
+								<polygon points="4,3 20,10 13,13 17,19 14,21 10,15 5,19" fill="#FFD91A" stroke="#111111" stroke-width="2" stroke-linejoin="round" />
+							</svg>
 						</div>
 
 						<!-- Name & Role -->
@@ -354,8 +359,8 @@
 							<h3 class="font-display font-black text-xl text-[#111111] uppercase tracking-wide leading-none">
 								{developerConfig.name}
 							</h3>
-							<div class="font-display font-bold text-xs text-[#1D5FE8] uppercase tracking-wider mt-1">
-								{developerConfig.role}
+							<div class="mt-1.5 bg-[#DBEAFE] border border-[#1D5FE8]/40 rounded-full px-3 py-0.5 font-display font-black text-[11px] text-[#1D5FE8] uppercase tracking-wider">
+								&lt;/&gt; WEB DEVELOPER
 							</div>
 						</div>
 
@@ -374,9 +379,9 @@
 								<div class="w-1 h-full bg-[#111111]"></div>
 							</div>
 
-							<!-- SMK Badge -->
+							<!-- RPL Badge -->
 							<span class="bg-[#3DE8A8] text-[#111111] border-2 border-[#111111] px-2.5 py-0.5 rounded-md font-mono font-black text-xs shadow-[1.5px_1.5px_0px_#111111]">
-								SMK
+								RPL
 							</span>
 
 							<!-- ID Serial -->
@@ -386,9 +391,9 @@
 						</div>
 					</div>
 
-					<!-- Bottom Area: Factory Status Dark Bar -->
+					<!-- Bottom Area: Portfolio Status Dark Bar -->
 					<div class="relative z-10 bg-[#0B1F7A] border-t-[2.5px] border-[#111111] py-2 px-4 flex items-center justify-between text-white font-mono font-black text-[11px] tracking-wider">
-						<span class="text-blue-100">FACTORY ONLINE // READY</span>
+						<span class="text-blue-100">PORTFOLIO ONLINE // READY</span>
 						<span class="size-2 rounded-full bg-[#3DE8A8] animate-pulse"></span>
 					</div>
 				</div>

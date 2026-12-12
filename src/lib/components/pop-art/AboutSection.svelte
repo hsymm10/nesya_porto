@@ -1,7 +1,9 @@
 <script lang="ts">
 	import ConveyorBelt from '#lib/components/pop-art/skills/ConveyorBelt.svelte';
-	import AboutLeftMachine from '#lib/components/pop-art/about/AboutLeftMachine.svelte';
-	import AboutRightMachine from '#lib/components/pop-art/about/AboutRightMachine.svelte';
+	import { locale } from '#lib/i18n/locale.js';
+	import { translations } from '#lib/i18n/translations.js';
+
+	let t = $derived(translations[$locale]);
 
 	let eyeRef: HTMLDivElement | null = $state(null);
 	let pupilX = $state(0);
@@ -62,14 +64,29 @@
 		</svg>
 	</div>
 
-	<!-- Left Factory Machine (Crisp Vector SVG Robot Arm & Code Cabinet) -->
-	<div class="absolute left-0 bottom-12 w-[115px] min-[1360px]:w-[140px] 2xl:w-[170px] hidden xl:block pointer-events-none z-10 select-none" aria-hidden="true">
-		<AboutLeftMachine />
+	<!-- Top-Left Pink Halftone Wave (from bagian2.webp) -->
+	<div class="absolute top-3 left-0 w-36 sm:w-48 lg:w-60 pointer-events-none z-10 select-none" aria-hidden="true">
+		<img src="/images/about/v2/top_left_wave.png" alt="" class="w-full h-auto object-contain" />
 	</div>
 
-	<!-- Right Factory Machine (Crisp Vector SVG Chimney & Heart Monitor) -->
-	<div class="absolute right-0 bottom-12 w-[120px] min-[1360px]:w-[145px] 2xl:w-[175px] hidden xl:block pointer-events-none z-10 select-none" aria-hidden="true">
-		<AboutRightMachine />
+	<!-- Top-Right Cream Cloud (from bagian2.webp) -->
+	<div class="absolute top-8 right-6 lg:right-12 w-24 sm:w-32 lg:w-40 hidden md:block pointer-events-none z-10 select-none" aria-hidden="true">
+		<img src="/images/about/v2/top_right_cloud.png" alt="" class="w-full h-auto object-contain" />
+	</div>
+
+	<!-- Bottom-Right Pink Halftone Wave (from bagian2.webp — sits IN FRONT of right_machine base) -->
+	<div class="absolute bottom-11 right-0 w-40 sm:w-52 lg:w-64 hidden md:block pointer-events-none z-20 select-none" aria-hidden="true">
+		<img src="/images/about/v2/bottom_right_wave.png" alt="" class="w-full h-auto object-contain" />
+	</div>
+
+	<!-- Left Factory Machine (from bagian2.webp) -->
+	<div class="absolute left-2 xl:left-4 bottom-12 w-[105px] min-[1360px]:w-[130px] 2xl:w-[160px] hidden xl:block pointer-events-none z-10 select-none" aria-hidden="true">
+		<img src="/images/about/v2/left_machine.png" alt="" class="w-full h-auto object-contain object-left-bottom" />
+	</div>
+
+	<!-- Right Factory Machine (from bagian2.webp — sits behind bottom_right_wave like mockup) -->
+	<div class="absolute right-0 xl:right-2 bottom-16 xl:bottom-20 w-[115px] min-[1360px]:w-[140px] 2xl:w-[165px] hidden xl:block pointer-events-none z-10 select-none" aria-hidden="true">
+		<img src="/images/about/v2/right_machine.png" alt="" class="w-full h-auto object-contain object-right-bottom" />
 	</div>
 
 	<!-- ==================== 3. MAIN SECTION CONTAINER ==================== -->
@@ -98,14 +115,17 @@
 				</div>
 			</div>
 
-			<!-- Speech Bubble + Action Burst Lines -->
+			<!-- Speech Bubble + Pink Action Burst Lines -->
 			<div class="relative flex items-center justify-center">
-				<!-- Left Comic Action Burst Lines (SVG 3 radiating lines) -->
-				<div class="absolute -left-10 sm:-left-12 top-1/2 -translate-y-1/2 pointer-events-none select-none" aria-hidden="true">
-					<svg class="w-8 h-8 text-[#111111]" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
-						<line x1="28" y1="16" x2="6" y2="7" />
-						<line x1="30" y1="16" x2="4" y2="16" />
-						<line x1="28" y1="16" x2="6" y2="25" />
+				<!-- Left Comic Action Burst Lines (Pink #F472B6 with black outline) -->
+				<div class="absolute -left-12 sm:-left-14 top-1/2 -translate-y-1/2 pointer-events-none select-none" aria-hidden="true">
+					<svg class="w-10 h-10 overflow-visible" viewBox="0 0 40 40">
+						<line x1="36" y1="20" x2="6" y2="7" stroke="#111111" stroke-width="6.5" stroke-linecap="round" />
+						<line x1="36" y1="20" x2="6" y2="7" stroke="#F472B6" stroke-width="3.5" stroke-linecap="round" />
+						<line x1="38" y1="20" x2="4" y2="20" stroke="#111111" stroke-width="6.5" stroke-linecap="round" />
+						<line x1="38" y1="20" x2="4" y2="20" stroke="#F472B6" stroke-width="3.5" stroke-linecap="round" />
+						<line x1="36" y1="20" x2="6" y2="33" stroke="#111111" stroke-width="6.5" stroke-linecap="round" />
+						<line x1="36" y1="20" x2="6" y2="33" stroke="#F472B6" stroke-width="3.5" stroke-linecap="round" />
 					</svg>
 				</div>
 
@@ -124,17 +144,24 @@
 						✦
 					</div>
 
-					<h2 class="font-display font-black text-2xl sm:text-3xl tracking-wider text-[#111111] uppercase m-0 leading-tight">
-						ABOUT ME
+					<h2
+						class="font-display font-black italic text-2xl sm:text-3xl tracking-wider uppercase m-0 leading-tight flex items-center gap-2"
+						style="-webkit-text-stroke: 1.5px #111111; text-shadow: 2.5px 2.5px 0px #111111;"
+					>
+						<span class="text-white">{t.about.titleLeft}</span>
+						<span class="text-[#FFD928]">{t.about.titleRight}</span>
 					</h2>
 				</div>
 
-				<!-- Right Comic Action Burst Lines (SVG 3 radiating lines) -->
-				<div class="absolute -right-10 sm:-right-12 top-1/2 -translate-y-1/2 pointer-events-none select-none" aria-hidden="true">
-					<svg class="w-8 h-8 text-[#111111]" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
-						<line x1="4" y1="16" x2="26" y2="7" />
-						<line x1="2" y1="16" x2="28" y2="16" />
-						<line x1="4" y1="16" x2="26" y2="25" />
+				<!-- Right Comic Action Burst Lines (Pink #F472B6 with black outline) -->
+				<div class="absolute -right-12 sm:-right-14 top-1/2 -translate-y-1/2 pointer-events-none select-none" aria-hidden="true">
+					<svg class="w-10 h-10 overflow-visible" viewBox="0 0 40 40">
+						<line x1="4" y1="20" x2="34" y2="7" stroke="#111111" stroke-width="6.5" stroke-linecap="round" />
+						<line x1="4" y1="20" x2="34" y2="7" stroke="#F472B6" stroke-width="3.5" stroke-linecap="round" />
+						<line x1="2" y1="20" x2="36" y2="20" stroke="#111111" stroke-width="6.5" stroke-linecap="round" />
+						<line x1="2" y1="20" x2="36" y2="20" stroke="#F472B6" stroke-width="3.5" stroke-linecap="round" />
+						<line x1="4" y1="20" x2="34" y2="33" stroke="#111111" stroke-width="6.5" stroke-linecap="round" />
+						<line x1="4" y1="20" x2="34" y2="33" stroke="#F472B6" stroke-width="3.5" stroke-linecap="round" />
 					</svg>
 				</div>
 			</div>
@@ -142,7 +169,7 @@
 			<!-- Cream Subtitle Capsule Pill (rotate-1) — spaced below bubble tail so it never overlaps -->
 			<div class="relative mt-3 sm:mt-3.5 z-30">
 				<div class="bg-[#FFF6E5] text-[#111111] px-5 py-1 rounded-full border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] text-xs sm:text-sm font-black tracking-tight flex items-center gap-1.5 rotate-1">
-					<span>Get to Know Me Closer!</span>
+					<span>{t.about.subtitle}</span>
 					<span class="text-sm">💡</span>
 				</div>
 			</div>
@@ -182,49 +209,45 @@
 					<!-- Window Body (Cream Background #FFF6E5) -->
 					<div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
 						<!-- Character + Introduction Row -->
-						<div class="flex flex-col sm:flex-row items-center sm:items-end gap-4 sm:gap-5 flex-1">
-							<!-- Character Illustration (Clean Transparent PNG sitting neatly above divider) -->
-							<div class="w-[165px] sm:w-[185px] md:w-[205px] shrink-0 flex flex-col items-center relative self-end pb-1">
-								<!-- Comic Sparks above character head (Pure SVG) -->
-								<div class="absolute -top-3.5 left-6 pointer-events-none select-none" aria-hidden="true">
-									<svg class="w-6 h-4 text-[#111111]" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-										<line x1="5" y1="14" x2="3" y2="3" />
-										<line x1="12" y1="14" x2="12" y2="2" />
-										<line x1="19" y1="14" x2="21" y2="3" />
-									</svg>
-								</div>
+						<div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 flex-1">
+							<!-- Character Illustration (from bagian2.webp, vertically centered) -->
+							<div class="w-[185px] sm:w-[205px] md:w-[225px] shrink-0 flex flex-col items-center justify-center relative self-center">
 								<img
-									src="/images/about/character_clean_fixed.png"
+									src="/images/about/v2/character.png"
 									alt="Nesya Character Illustration"
 									class="w-full h-auto object-contain"
 								/>
 							</div>
 
 							<!-- Introduction Text -->
-							<div class="flex-1 flex flex-col gap-2.5 text-left pb-1">
+							<div class="flex-1 flex flex-col gap-3 text-left">
 								<!-- Greeting Pill Badge -->
 								<div>
 									<div class="bg-[#FFD928] text-[#111111] px-4 py-1 rounded-full border-2 border-[#111111] shadow-[2px_2px_0px_#111111] inline-flex items-center gap-1.5 font-display font-black text-xs sm:text-sm">
-										<span>Halo! Saya Nesya</span>
-										<span>👋</span>
+										<span>{t.about.greeting}</span>
+										<span class="drop-shadow-[1px_1px_0px_#111111]">👋</span>
 									</div>
 								</div>
 
-								<!-- Paragraph 1 with Inline Mark -->
+								<!-- Paragraph 1 with Clean Inline Highlight -->
 								<p class="text-xs sm:text-[13px] font-semibold leading-[1.85] text-[#111111] m-0">
-									Saya adalah pelajar di bidang
-									<mark class="bg-[#FFD928] text-[#111111] px-1.5 py-0.5 rounded-sm border border-[#111111] font-black inline shadow-[1px_1px_0px_#111111] box-decoration-clone">
-										Rekayasa Perangkat Lunak (RPL)
+									{t.about.p1Start}
+									<mark class="bg-[#FFD928] text-[#111111] px-1.5 py-0.5 rounded-[5px] font-black inline box-decoration-clone">
+										{t.about.p1Highlight1}
 									</mark>
-									yang senang mempelajari hal baru, membangun proyek digital, serta mengembangkan solusi melalui teknologi.
+									{t.about.p1Mid}
+									<mark class="bg-[#F472B6]/85 text-[#111111] px-1.5 py-0.5 rounded-[5px] font-black inline box-decoration-clone">
+										{t.about.p1Highlight2}
+									</mark>{t.about.p1End}
 								</p>
 
-								<!-- Paragraph 2 with Inline Mark -->
+								<!-- Paragraph 2 with Clean Inline Highlight -->
 								<p class="text-xs sm:text-[13px] font-semibold leading-[1.85] text-[#111111] m-0">
-									Saya memiliki minat mendalam pada pengembangan website, desain
-									<mark class="bg-[#F472B6] text-[#111111] px-1.5 py-0.5 rounded-sm border border-[#111111] font-black inline shadow-[1px_1px_0px_#111111] box-decoration-clone">
-										UI/UX
-									</mark>, dan pembuatan aplikasi yang bermanfaat bagi masyarakat dan pengguna umum.
+									{t.about.p2Start}
+									<mark class="bg-[#F472B6]/85 text-[#111111] px-1.5 py-0.5 rounded-[5px] font-black inline box-decoration-clone">
+										{t.about.p2Highlight}
+									</mark>
+									{t.about.p2End}
 								</p>
 							</div>
 						</div>
@@ -234,13 +257,13 @@
 							<!-- Green Status Pill -->
 							<div class="bg-white/90 border-2 border-[#111111] rounded-full px-3.5 py-1 flex items-center gap-2 shadow-[2px_2px_0px_#111111]">
 								<span class="size-2.5 rounded-full bg-[#43D9A0] border border-[#111111] inline-block animate-pulse"></span>
-								<span class="text-xs font-black text-[#111111]">Siap belajar & berkembang</span>
+								<span class="text-xs font-black text-[#111111]">{t.about.readyStatus}</span>
 							</div>
 
-							<!-- Cartoon Rocket Illustration (Clean Transparent without smudges) -->
-							<div class="w-14 sm:w-16 shrink-0 relative flex items-center justify-end">
+							<!-- Cartoon Rocket Illustration (from bagian2.webp) -->
+							<div class="w-16 sm:w-20 shrink-0 relative flex items-center justify-end">
 								<img
-									src="/images/about/rocket_clean_fixed.png"
+									src="/images/about/v2/rocket.png"
 									alt="Rocket Launch"
 									class="w-full h-auto object-contain"
 								/>
@@ -276,7 +299,7 @@
 						<!-- Pink Fun Facts Label + SVG Comic Sparks -->
 						<div class="flex items-center gap-2 mb-3">
 							<div class="bg-[#F472B6] text-[#111111] font-display font-black text-xs sm:text-sm px-3.5 py-1 rounded-xl border-2 border-[#111111] shadow-[2px_2px_0px_#111111] inline-block">
-								Fun Facts
+								{t.about.funFactsLabel}
 							</div>
 							<!-- SVG Comic sparks beside label -->
 							<div class="pointer-events-none select-none" aria-hidden="true">
@@ -288,22 +311,20 @@
 							</div>
 						</div>
 
-						<!-- 4 Star Bullet Points with Dividers (Equally Spaced to fill height) -->
-						<ul class="flex-1 flex flex-col justify-between my-2 m-0 p-0 list-none space-y-3">
+						<!-- 4 Fun Facts with Icon Badges from bagian2.webp -->
+						<ul class="flex-1 flex flex-col justify-center my-2 m-0 p-0 list-none gap-3">
 							{#each [
-								'Suka ngoding & eksplor teknologi baru',
-								'Tertarik dengan desain antarmuka UI/UX',
-								'Senang berkolaborasi dalam membuat project',
-								'Selalu antusias memecahkan tantangan baru'
-							] as fact, idx}
-								<li class="flex items-center gap-3 {idx < 3 ? 'border-b border-[#111111]/10 pb-2.5' : ''}">
-									<span class="shrink-0">
-										<svg class="size-4.5 sm:size-5 text-[#111111] fill-[#FFD928] drop-shadow-[1px_1px_0px_#111111]" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-											<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-										</svg>
+								{ icon: '/images/about/v2/icon_web.png', text: t.about.facts[0] },
+								{ icon: '/images/about/v2/icon_team.png', text: t.about.facts[1] },
+								{ icon: '/images/about/v2/icon_qa.png', text: t.about.facts[2] },
+								{ icon: '/images/about/v2/icon_uiux.png', text: t.about.facts[3] }
+							] as fact}
+								<li class="flex items-center gap-3 bg-white/80 border-2 border-[#111111]/15 rounded-xl px-3.5 py-2.5 shadow-[1.5px_1.5px_0px_rgba(17,17,17,0.08)]">
+									<span class="shrink-0 w-9 h-8 flex items-center justify-center">
+										<img src={fact.icon} alt="" class="w-full h-full object-contain" />
 									</span>
 									<span class="text-xs sm:text-[13px] font-bold text-[#111111] leading-snug">
-										{fact}
+										{fact.text}
 									</span>
 								</li>
 							{/each}
@@ -311,19 +332,19 @@
 					</div>
 
 					<!-- Bottom Row: SVG Action sparks on left + Blue Active Pill Button -->
-					<div class="border-t-2 border-[#111111]/15 mt-4 pt-3 flex items-center justify-between">
+					<div class="border-t-2 border-[#111111]/15 mt-4 pt-3 flex items-center justify-between gap-2">
 						<!-- SVG Action sparks below clipboard bottom-left -->
-						<div class="pointer-events-none select-none" aria-hidden="true">
-							<svg class="w-5 h-3.5 text-[#111111]" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+						<div class="pointer-events-none select-none shrink-0" aria-hidden="true">
+							<svg class="w-5 h-3.5 text-[#111111]/60" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
 								<line x1="4" y1="12" x2="2" y2="2" />
 								<line x1="10" y1="12" x2="10" y2="1" />
 								<line x1="16" y1="12" x2="18" y2="2" />
 							</svg>
 						</div>
 
-						<!-- Blue Active Pill Button -->
-						<div class="bg-[#1D5FE8] text-white text-[11px] sm:text-xs font-black px-4 py-1.5 rounded-full border-2 border-[#111111] shadow-[2.5px_2.5px_0px_#111111] inline-flex items-center gap-2 select-none">
-							<span class="size-2.5 rounded-full bg-[#43D9A0] border border-[#111111]"></span>
+						<!-- Blue Active Pill Button (matches mockup) -->
+						<div class="bg-[#1D5FE8] text-white text-[11px] sm:text-xs font-black px-4 sm:px-5 py-1.5 rounded-full border-2 border-[#111111] shadow-[2.5px_2.5px_0px_#111111] inline-flex items-center gap-1.5 select-none whitespace-nowrap">
+							<span class="text-[#FFD928] text-xs leading-none">⚡</span>
 							<span class="tracking-wide">CREATIVE FACTORY: ACTIVE</span>
 						</div>
 					</div>

@@ -1,6 +1,6 @@
 export const developerConfig = {
 	name: 'Nesya Ainurrosi',
-	role: 'Aspiring Software Developer',
+	role: 'QA • Web Developer',
 	school: 'SMKN 71 Jakarta',
 	major: 'Rekayasa Perangkat Lunak (RPL)',
 	status: 'Student RPL',
@@ -9,10 +9,10 @@ export const developerConfig = {
 	idNumber: 'NESYA-DEV-2026',
 	year: '2026',
 	description:
-		'Siswi SMK Jurusan Rekayasa Perangkat Lunak (RPL) yang tertarik pada pengembangan website, aplikasi, dan teknologi digital. Berkomitmen menciptakan karya kreatif dan fungsional.',
+		'Siswi SMK jurusan Rekayasa Perangkat Lunak (RPL) dengan pengalaman dalam pengembangan aplikasi web, perancangan alur sistem, serta Quality Assurance untuk menjaga keandalan perangkat lunak, dilengkapi ketertarikan pada perancangan UI/UX. Berkomitmen menghasilkan produk digital yang terstruktur, teruji, dan mudah digunakan.',
 	codeConfig: {
 		name: 'Nesya Ainurrosi',
-		role: 'Software Developer',
+		role: 'QA • Web Developer',
 		school: 'SMKN 71 Jakarta',
 		palette: 'Pop Art Factory'
 	}

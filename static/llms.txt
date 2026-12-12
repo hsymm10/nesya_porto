@@ -1,49 +1,45 @@
-# Hisyam Sayyid Alzam
+# Nesya Ainurrosi (NESYA.DEV)
 
-> Official portfolio and developer profile of Hisyam Sayyid Alzam (hszamm__), Software Developer, UI/UX Designer, and Project Manager specializing in SvelteKit 2, Svelte 5 (Runes), React, TypeScript, Tailwind CSS v4, and Neobrutalism Web Design.
+> Official portfolio of Nesya Ainurrosi (NESYA.DEV) — Vocational High School Software Engineering (RPL) student, Quality Assurance (QA) & Web Developer, and UI/UX enthusiast based in Jakarta, Indonesia.
 
-Hisyam Sayyid Alzam is a software developer and vocational software engineering (RPL) student based in Indonesia. He builds fast, accessible, and clean-architectured web applications, systems, and games with distinctive neobrutalism aesthetics and high performance.
+Nesya Ainurrosi builds structured, well-tested, and user-friendly web applications. Her portfolio showcases a Pop Art Creative Factory aesthetic with bilingual (Indonesian & English) support, interactive projects, QA testing experience, and an AI assistant ("Nesya AI").
 
-- Canonical URL: https://hisyamsayyid.my.id/
-- Full Context for LLMs: https://hisyamsayyid.my.id/llms-full.txt
-- GitHub: https://github.com/hsymm10
-- GitLab: https://gitlab.com/hszamm
-- LinkedIn: https://www.linkedin.com/in/hisyam-sayyid-alzam/
-- Instagram: https://instagram.com/hszamm
+- Canonical URL: https://nesya.dev/
+- Full LLM Context: https://nesya.dev/llms-full.txt
+- Email: nesyaainiurrosi@gmail.com
+- GitHub: https://github.com/nesyaaini
+- LinkedIn: https://linkedin.com/in/nesyaaini
+- Instagram: https://instagram.com/nesya.dev
 
-## Core Competencies & Skills
+## Core Skills
 
-- [Frontend Development](https://hisyamsayyid.my.id/#skills): SvelteKit 2, Svelte 5 (Runes), React, TypeScript, JavaScript, Tailwind CSS v4, Three.js, GSAP ScrollTrigger, Lenis Smooth Scroll.
-- [Backend & APIs](https://hisyamsayyid.my.id/#skills): Node.js, Python, RESTful API design, PostgreSQL, MySQL database normalization.
-- [Architecture & Design Standards](https://hisyamsayyid.my.id/#craft): Neobrutalism Design System, Responsive Multi-Screen layouts (mobile, tablet, desktop), Web Accessibility (WCAG 2.1 AA), Clean Code architecture.
-- [DevOps & Tooling](https://hisyamsayyid.my.id/#skills): Git, GitHub, GitLab CI/CD, Vercel deployment, Linux environment management.
+- [Web Development](https://nesya.dev/#skills): Laravel, SvelteKit, PHP, Tailwind CSS.
+- [Testing & Problem Solving](https://nesya.dev/#skills): Manual Testing, Test Case & Bug Report, Programming Logic, Debugging, Optimization.
+- [UI/UX Design](https://nesya.dev/#skills): Figma, Design System, Prototyping.
+- [Soft Skills](https://nesya.dev/#skills): Communication, Teamwork, Time Management.
+
+## Education & Experience
+
+- [SMK Negeri 71 Jakarta (2024 – 2027)](https://nesya.dev/#experience): Vocational High School majoring in Software Engineering (Rekayasa Perangkat Lunak / RPL).
+- [Internship (PKL) — Quality Assurance (QA)](https://nesya.dev/#experience): PT Suiten Inovasi Sukses (Sep – Dec 2026). Manual functional testing, test case authoring, structured bug reporting, and retesting.
+- [Industry Class — System Conceptor](https://nesya.dev/#experience): PT Transpac Makmur Sejahtera (2025 – 2026). System concept and user flow design for web apps (E-Attendance, LMS).
 
 ## Featured Projects
 
-- [UIC Press Publishing Portal](https://hisyamsayyid.my.id/#projects): Digital publishing portal for Universitas Ibnu Chaldun. Project manager and developer handling book cataloging, ISBN tracking, and administrative workflows.
-- [Web-Based Educational Game Platform](https://hisyamsayyid.my.id/#projects): Multi-game web platform featuring Puzzle 2048, Tic Tac Toe, Math Challenge, Word Search, Bubble Shooter, and Flappy mechanics with dark/light themes.
-- [Organization Financial Management System](https://hisyamsayyid.my.id/#projects): Real-time cashflow dashboard with financial ledger recording, income/expense reports, and transparent fund tracking.
-- [Custom Cashier POS System](https://hisyamsayyid.my.id/#projects): Flexible point-of-sale software with dynamic item pricing, receipt printing, and comprehensive sales history logs.
-- [Digital Organization Invitation & Guestbook](https://hisyamsayyid.my.id/#projects): Interactive digital event invitations with live RSVP check-in, guest greetings, and automated attendance counters.
-- [Shortlink LinkKu](https://hisyamsayyid.my.id/#projects): Fast URL shortener service with click analytics, custom alias generation, and link security checks.
-- [Putra Sunda Jaya Company Profile](https://hisyamsayyid.my.id/#projects): Corporate landing page featuring interactive service catalogs and direct inquiry routing.
+- [Web Lobika](https://nesya.dev/#projects): End-to-end Quality Assurance testing, test cases, and bug reporting.
+- [Web Ancol Mansion & Ampro](https://nesya.dev/#projects): Manual QA testing, UI/UX verification, and retesting.
+- [Sistem E-Presensi](https://nesya.dev/#projects): School E-Attendance system concept & user flow design.
+- [Learning Management System (LMS)](https://nesya.dev/#projects): LMS workflow & interaction design.
+- [Web Kedai Mamaw](https://nesya.dev/#projects): Culinary business profile & menu catalog (Laravel, Tailwind CSS).
+- [Web Indah Bakery](https://nesya.dev/#projects): Bakery showcase & catalog (PHP, Tailwind CSS).
+- [Web Sepeda](https://nesya.dev/#projects): Modern bicycle catalog (Laravel, Tailwind CSS).
+- [Web Toko Kopi](https://nesya.dev/#projects): Coffee shop showcase (SvelteKit, Tailwind CSS).
+- [Web Kasir Makanan](https://nesya.dev/#projects): Web-based POS cashier app (PHP, MySQL).
+- [Web Bookstore](https://nesya.dev/#projects): Bookstore catalog & CRUD management (Laravel, MySQL).
+- [Web Barbershop](https://nesya.dev/#projects): Barbershop services & booking info (Tailwind CSS).
 
-## Experience & Leadership
+## Achievements & Certificates
 
-- [UIC Press Project Manager & Web Developer](https://hisyamsayyid.my.id/#experience): Led development team through requirements gathering, system architecture, database design, and release management.
-- [Robotics Collaboration Program Organizer](https://hisyamsayyid.my.id/#experience): Coordinated inter-school collaborative workshops introducing robotics programming and web development fundamentals.
-- [Internship at PT Traspac](https://hisyamsayyid.my.id/#experience): Professional software development internship focusing on enterprise IT workflows and collaborative tools.
-
-## Honors & Awards
-
-- [NASPO 2021 Gold/Bronze Award](https://hisyamsayyid.my.id/#certifications): National Applied Science Project Olympiad — Innovation in plastic recycling technology.
-- [AISEEF 2023 Silver Medal](https://hisyamsayyid.my.id/#certifications): ASEAN Innovative Science Environmental and Entrepreneur Fair — IoT rock detection innovation.
-- [KISEF 2023 Finalist](https://hisyamsayyid.my.id/#certifications): Korea International Science and Engineering Fair finalist.
-
-## Contact & Opportunities
-
-- [Portfolio Website](https://hisyamsayyid.my.id/): Interactive portfolio with bilingual support (ID/EN) and built-in Hisyam'AI assistant.
-- [Email Contact](mailto:hisyamsayyidalzam10@gmail.com): hisyamsayyidalzam10@gmail.com — Open for internships, freelance projects, and software engineering opportunities.
-- [WhatsApp Direct Chat](https://wa.me/6282111159144): +62 821-1115-9144 (082111159144) — Direct messaging for project inquiries and collaboration.
-- [GitHub Profile](https://github.com/hsymm10): Open-source repositories and development portfolio.
-
+- [Pelatihan Kampung Inggris Pare (2025)](https://nesya.dev/#achievements): Intensive English communication & public presentation program.
+- [Frontend Developer Certificate (February 2026)](https://nesya.dev/#achievements): Coding Academy certification covering SvelteKit, component architecture, Tailwind CSS v4, and RESTful APIs.
+- [Koordinator Kegiatan GSSI (March 2026)](https://nesya.dev/#achievements): Leadership & event coordination for Gerakan Siswa Siswi Indonesia (Jabodetabek).

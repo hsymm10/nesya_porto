@@ -3,46 +3,41 @@
 	import DomeSkill from './DomeSkill.svelte';
 	import GooglyEyes from './skills/GooglyEyes.svelte';
 	import ConveyorBelt from './skills/ConveyorBelt.svelte';
-	import SkillsLeftMachine from './skills/SkillsLeftMachine.svelte';
-	import SkillsRightMachine from './skills/SkillsRightMachine.svelte';
-	import PopArtSticker from '#lib/components/pop-art/common/PopArtSticker.svelte';
+	import { locale } from '#lib/i18n/locale.js';
+	import { translations } from '#lib/i18n/translations.js';
+
+	let t = $derived(translations[$locale]);
 
 	// Skill categories data (Exactly 4 cards)
-	const skillsData = [
-		{
-			title: 'Web Development',
-			iconType: 'code' as const,
-			tags: ['Laravel', 'SvelteKit', 'PHP', 'Tailwind CSS']
-		},
-		{
-			title: 'UI / UX Design',
-			iconType: 'design' as const,
-			tags: ['Figma', 'Design System', 'Prototyping']
-		},
-		{
-			title: 'Problem Solving',
-			iconType: 'logic' as const,
-			tags: ['Logic', 'Debugging', 'Optimization']
-		},
-		{
-			title: 'Soft Skills',
-			iconType: 'team' as const,
-			tags: ['Communication', 'Teamwork', 'Time Management']
-		}
-	];
+	let skillsData = $derived(
+		t.skills.items.map((item) => ({
+			title: item.title,
+			iconType: (item.iconType === 'web' ? 'code' : item.iconType) as 'code' | 'logic' | 'team' | 'design',
+			tags: item.tags
+		}))
+	);
 
-	// ==================== CONTAINED SLIDER STATE ====================
-	let currentIndex = $state(0); // 0, 1, 2, 3
+	// 3 copies for seamless infinite circular carousel on ALL screen sizes
+	let extendedSkills = $derived([
+		...skillsData.map((s, idx) => ({ ...s, origIndex: idx, copy: 0 })),
+		...skillsData.map((s, idx) => ({ ...s, origIndex: idx, copy: 1 })),
+		...skillsData.map((s, idx) => ({ ...s, origIndex: idx, copy: 2 }))
+	]);
+
+	// ==================== INFINITE CIRCULAR CAROUSEL STATE ====================
+	let virtualIndex = $state(4); // Starts at canonical copy (4..7)
+	let currentIndex = $derived(((virtualIndex % 4) + 4) % 4); // 0..3
 
 	let viewportEl: HTMLDivElement | null = $state(null);
 	let trackEl: HTMLDivElement | null = $state(null);
 	let sectionEl: HTMLElement | null = $state(null);
-	let viewportWidth = $state(1040);
+	let viewportWidth = $state(1080);
 
 	// Card measurement
-	const cardWidth = 240;
-	const cardGap = 20;
-	const totalTrackWidth = 4 * cardWidth + 3 * cardGap; // 1020px
+	const cardWidth = 250;
+	const cardGap = 18;
+	const step = cardWidth + cardGap; // 268px
+	const totalTrackWidth = 4 * cardWidth + 3 * cardGap; // 1054px
 
 	// Drag state
 	let isDragging = $state(false);
@@ -64,58 +59,62 @@
 	let autoplayTimer: ReturnType<typeof setInterval> | null = null;
 	let resumeTimer: ReturnType<typeof setTimeout> | null = null;
 
-	// Dynamic offset calculation
+	// Dynamic offset calculation (allows smooth left/right scrolling on ALL viewports)
 	let trackOffset = $derived.by(() => {
-		// Case A: Desktop where viewport fits all 4 cards comfortably (≥ 1040px)
 		if (viewportWidth >= totalTrackWidth) {
+			// Desktop: at virtualIndex=4, all 4 canonical cards (4..7) sit centered like the mockup
 			const centerOffset = (viewportWidth - totalTrackWidth) / 2;
-			// Add slight rubber-band if dragged, capped at ±25px
-			const clampedDrag = Math.max(-25, Math.min(25, dragDeltaX * 0.25));
-			return centerOffset + clampedDrag;
+			return centerOffset - (virtualIndex - 4) * step + dragDeltaX;
 		}
-
-		// Case B: Mobile (< 640px) - Center the active card
-		if (viewportWidth < 640) {
-			const activeCenter = (viewportWidth - cardWidth) / 2 - currentIndex * (cardWidth + cardGap);
-			const maxOffset = (viewportWidth - cardWidth) / 2;
-			const minOffset = (viewportWidth - cardWidth) / 2 - 3 * (cardWidth + cardGap);
-			const raw = activeCenter + dragDeltaX;
-			if (raw > maxOffset) return maxOffset + (raw - maxOffset) * 0.3;
-			if (raw < minOffset) return minOffset + (raw - minOffset) * 0.3;
-			return raw;
-		}
-
-		// Case C: Tablet (640px to totalTrackWidth) - Bounded start-to-end sliding
-		const maxScroll = totalTrackWidth - viewportWidth;
-		const step = maxScroll / 3;
-		const targetBase = -currentIndex * step;
-		const maxOffset = 0;
-		const minOffset = -maxScroll;
-		const raw = targetBase + dragDeltaX;
-
-		if (raw > maxOffset) return maxOffset + (raw - maxOffset) * 0.3;
-		if (raw < minOffset) return minOffset + (raw - minOffset) * 0.3;
-		return raw;
+		// Tablet & Mobile: center the active card
+		const activeCenter = (viewportWidth - cardWidth) / 2 - virtualIndex * step;
+		return activeCenter + dragDeltaX;
 	});
 
+	function normalizeVirtualIndex() {
+		if (virtualIndex >= 8) {
+			isTransitioning = false;
+			virtualIndex = virtualIndex - 4;
+		} else if (virtualIndex < 4) {
+			isTransitioning = false;
+			virtualIndex = virtualIndex + 4;
+		}
+	}
+
+	function handleTransitionEnd(e: TransitionEvent) {
+		if (e.target !== trackEl || e.propertyName !== 'transform') return;
+		normalizeVirtualIndex();
+	}
+
 	function goToIndex(idx: number, smooth = true) {
+		const targetOrig = ((idx % 4) + 4) % 4;
 		isTransitioning = smooth;
-		currentIndex = Math.max(0, Math.min(3, idx));
+		virtualIndex = 4 + targetOrig;
 	}
 
 	function next() {
-		if (currentIndex >= 3) {
-			goToIndex(0); // loop back to first
+		isTransitioning = true;
+		if (virtualIndex >= 8) {
+			normalizeVirtualIndex();
+			requestAnimationFrame(() => {
+				isTransitioning = true;
+				virtualIndex += 1;
+			});
 		} else {
-			goToIndex(currentIndex + 1);
+			virtualIndex += 1;
 		}
 	}
 
 	function prev() {
-		if (currentIndex <= 0) {
-			goToIndex(3); // loop back to last
+		isTransitioning = true;
+		if (virtualIndex <= 3) {
+			normalizeVirtualIndex();
+			requestAnimationFrame(() => {
+				isTransitioning = true;
+				virtualIndex -= 1;
+			});
 		} else {
-			goToIndex(currentIndex - 1);
+			virtualIndex -= 1;
 		}
 	}
 
@@ -193,28 +192,10 @@
 		}
 
 		isTransitioning = true;
-		const projected = dragDeltaX + pointerVelocity * 100;
-
-		if (viewportWidth < 640) {
-			const step = cardWidth + cardGap;
-			if (projected < -step * 0.25) {
-				goToIndex(currentIndex + 1);
-			} else if (projected > step * 0.25) {
-				goToIndex(currentIndex - 1);
-			} else {
-				goToIndex(currentIndex);
-			}
-		} else if (viewportWidth < totalTrackWidth) {
-			const step = (totalTrackWidth - viewportWidth) / 3;
-			if (projected < -step * 0.3) {
-				goToIndex(currentIndex + 1);
-			} else if (projected > step * 0.3) {
-				goToIndex(currentIndex - 1);
-			} else {
-				goToIndex(currentIndex);
-			}
-		} else {
-			goToIndex(currentIndex);
+		const projected = dragDeltaX + pointerVelocity * 120;
+		if (Math.abs(projected) > step * 0.22) {
+			const slideDelta = Math.max(-2, Math.min(2, Math.round(-projected / step) || (projected < 0 ? 1 : -1)));
+			virtualIndex = Math.max(2, Math.min(9, virtualIndex + slideDelta));
 		}
 
 		dragDeltaX = 0;
@@ -351,112 +332,111 @@
 		style="background-image: radial-gradient(#111111 2px, transparent 2px); background-size: 14px 14px; mask-image: radial-gradient(circle at 0% 0%, black 40%, transparent 80%); -webkit-mask-image: radial-gradient(circle at 0% 0%, black 40%, transparent 80%);"
 	></div>
 
-	<!-- ==================== LAYER 2: POP ART BURST STAR (TOP LEFT, PURE SVG) ==================== -->
-	<!-- Crisp vector star, zero artifacts, positioned cleanly above halftone dots -->
+	<!-- ==================== LAYER 2: TOP-LEFT & TOP-RIGHT DECORATIONS (FROM bagian3.webp) ==================== -->
+	<!-- Top-Left Pink Halftone Wave + Yellow Burst Star + Sparkle -->
 	<div
-		class="absolute top-10 sm:top-12 left-5 sm:left-8 lg:left-12 xl:left-14 z-20 pointer-events-none select-none hidden sm:block w-16 md:w-20 lg:w-24 xl:w-28"
+		class="absolute top-[15px] sm:top-[17px] left-0 z-10 pointer-events-none select-none hidden sm:block w-44 md:w-56 lg:w-64 xl:w-72"
 		aria-hidden="true"
 	>
-		<svg viewBox="0 0 120 120" class="w-full h-auto overflow-visible drop-shadow-[3px_3px_0px_#111111]">
-			<polygon
-				points="60,6 70,35 98,18 84,46 114,52 86,68 106,92 75,84 74,114 55,88 30,108 38,77 8,72 34,54 14,28 45,38"
-				fill="#FFD91A"
-				stroke="#111111"
-				stroke-width="4.5"
-				stroke-linejoin="round"
-			/>
-			<line x1="46" y1="82" x2="54" y2="96" stroke="#111111" stroke-width="3.5" stroke-linecap="round" />
-		</svg>
+		<img src="/images/skills/v2/top_left_wave.png" alt="" class="w-full h-auto object-contain object-left-top" />
 	</div>
 
-	<!-- Top-Right Balancing Lightning + Sparkle Stickers -->
+	<!-- Top-Right Sparkle + Yellow Lightning Bolt -->
 	<div
-		class="absolute top-12 right-6 sm:right-10 lg:right-14 z-20 pointer-events-none select-none hidden sm:flex items-center gap-3 rotate-12"
+		class="absolute top-6 right-6 sm:right-10 lg:right-12 z-20 pointer-events-none select-none hidden sm:block w-24 md:w-28 lg:w-36"
 		aria-hidden="true"
 	>
-		<PopArtSticker variant="sparkle4" class="w-8 h-8 -mt-6" />
-		<PopArtSticker variant="lightning" class="w-12 h-14 lg:w-14 lg:h-16" />
+		<img src="/images/skills/v2/top_right_spark_bolt.png" alt="" class="w-full h-auto object-contain" />
 	</div>
 
-	<!-- ==================== LAYER 2: ROBOT ARM MACHINE (BOTTOM LEFT, PURE SVG) ==================== -->
-	<!-- Sits cleanly above conveyor belt (bottom-12), hidden below xl so carousel never collides -->
+	<!-- Top-Right Cream Cloud (Flush to right edge) -->
 	<div
-		class="absolute left-0 bottom-12 z-10 pointer-events-none select-none hidden xl:block w-[105px] min-[1360px]:w-[140px] 2xl:w-[175px]"
+		class="absolute top-36 -right-1 z-10 pointer-events-none select-none hidden xl:block w-28 2xl:w-36"
 		aria-hidden="true"
 	>
-		<SkillsLeftMachine />
+		<img src="/images/skills/v2/top_right_cloud.png" alt="" class="w-full h-auto object-contain object-right" />
 	</div>
 
-	<!-- ==================== LAYER 2: FACTORY CHIMNEY MACHINE (BOTTOM RIGHT, PURE SVG) ==================== -->
-	<!-- Sits flush at right-0 above conveyor belt (bottom-12), hidden below xl so carousel never collides -->
+	<!-- ==================== LAYER 2: ROBOT ARM MACHINE (BOTTOM LEFT, FROM bagian3.webp) ==================== -->
 	<div
-		class="absolute right-0 bottom-12 z-10 pointer-events-none select-none hidden xl:block w-[108px] min-[1360px]:w-[145px] 2xl:w-[180px]"
+		class="absolute left-0 bottom-[50px] z-10 pointer-events-none select-none hidden xl:block"
 		aria-hidden="true"
 	>
-		<SkillsRightMachine />
+		<img src="/images/skills/v2/left_machine.png" alt="" class="h-[220px] min-[1360px]:h-[265px] 2xl:h-[305px] w-auto object-contain object-left-bottom" />
+	</div>
+
+	<!-- ==================== LAYER 2: FACTORY CHIMNEY MACHINE (BOTTOM RIGHT, FROM bagian3.webp) ==================== -->
+	<div
+		class="absolute right-0 bottom-[50px] z-10 pointer-events-none select-none hidden xl:block"
+		aria-hidden="true"
+	>
+		<img src="/images/skills/v2/right_machine.png" alt="" class="h-[220px] min-[1360px]:h-[265px] 2xl:h-[305px] w-auto object-contain object-right-bottom" />
 	</div>
 
 	<!-- ==================== LAYER 3: MAIN CONTENT (CENTERED & UNTOUCHED BY DECORATIONS) ==================== -->
-	<div class="w-full max-w-[1100px] mx-auto px-4 sm:px-6 relative z-30 pt-8 pb-24 sm:pb-28 flex flex-col items-center">
+	<div class="w-full max-w-[1140px] mx-auto px-4 sm:px-6 relative z-30 pt-7 pb-20 sm:pb-24 flex flex-col items-center">
 		<!-- ==================== SECTION HEADING ==================== -->
-		<div class="flex flex-col items-center mb-6 relative">
+		<div class="flex flex-col items-center mb-5 relative">
 			<!-- Cartoon Googly Eyes with Cursor Tracking -->
-			<div class="z-30">
+			<div class="z-30 scale-110">
 				<GooglyEyes />
 			</div>
 
-			<!-- Slender Yellow Pill Header + Comic Burst Rays -->
-			<div class="relative flex items-center justify-center -mt-1">
-				<!-- Left Comic Action Burst Rays -->
-				<div class="absolute -left-11 sm:-left-13 top-1/2 -translate-y-1/2 pointer-events-none select-none" aria-hidden="true">
-					<svg class="w-10 h-10 overflow-visible" viewBox="0 0 40 40">
-						<line x1="36" y1="20" x2="6" y2="7" stroke="#111111" stroke-width="6" stroke-linecap="round" />
-						<line x1="36" y1="20" x2="6" y2="7" stroke="white" stroke-width="3" stroke-linecap="round" />
-						<line x1="38" y1="20" x2="4" y2="20" stroke="#111111" stroke-width="6" stroke-linecap="round" />
-						<line x1="38" y1="20" x2="4" y2="20" stroke="white" stroke-width="3" stroke-linecap="round" />
-						<line x1="36" y1="20" x2="6" y2="33" stroke="#111111" stroke-width="6" stroke-linecap="round" />
-						<line x1="36" y1="20" x2="6" y2="33" stroke="white" stroke-width="3" stroke-linecap="round" />
+			<!-- Slender Yellow Pill Header + Yellow Comic Burst Rays -->
+			<div class="relative flex items-center justify-center -mt-1.5">
+				<!-- Left Comic Action Burst Rays (Chunky Yellow #FFD91A) -->
+				<div class="absolute -left-14 sm:-left-16 top-1/2 -translate-y-1/2 pointer-events-none select-none" aria-hidden="true">
+					<svg class="w-12 h-12 sm:w-14 sm:h-14 overflow-visible" viewBox="0 0 48 48">
+						<line x1="40" y1="18" x2="10" y2="8" stroke="#111111" stroke-width="8" stroke-linecap="round" />
+						<line x1="40" y1="18" x2="10" y2="8" stroke="#FFD91A" stroke-width="4.5" stroke-linecap="round" />
+						<line x1="42" y1="24" x2="8" y2="24" stroke="#111111" stroke-width="8" stroke-linecap="round" />
+						<line x1="42" y1="24" x2="8" y2="24" stroke="#FFD91A" stroke-width="4.5" stroke-linecap="round" />
+						<line x1="40" y1="30" x2="10" y2="40" stroke="#111111" stroke-width="8" stroke-linecap="round" />
+						<line x1="40" y1="30" x2="10" y2="40" stroke="#FFD91A" stroke-width="4.5" stroke-linecap="round" />
 					</svg>
 				</div>
 
-				<!-- Main Slender Yellow Pill Header (#FFD91A) -->
+				<!-- Main Yellow Pill Header (#FFD91A) -->
 				<div
-					class="relative bg-[#FFD91A] px-12 sm:px-16 py-2 sm:py-2.5 rounded-full border-[3.5px] border-[#111111] shadow-[5px_5px_0px_#111111] z-20 flex items-center gap-4"
+					class="relative bg-[#FFD91A] px-11 sm:px-14 py-2 sm:py-2.5 rounded-full border-[3.5px] border-[#111111] shadow-[5px_5px_0px_#111111] z-20 flex items-center gap-3"
 				>
-					<span class="size-2 rounded-full bg-[#111111] inline-block shadow-[1px_1px_0px_white]"></span>
-					<h2 class="font-display font-black text-2xl sm:text-3xl tracking-wider text-[#111111] uppercase m-0 leading-tight">
-						SKILLS
+					<span class="text-white text-base font-black drop-shadow-[1.5px_1.5px_0px_#111111]">✦</span>
+					<h2
+						class="font-display font-black italic text-3xl sm:text-[42px] tracking-wider text-white uppercase m-0 leading-none"
+						style="-webkit-text-stroke: 2.5px #111111; text-shadow: 3px 3px 0px #0B1F7A;"
+					>
+						{t.skills.title}
 					</h2>
-					<span class="size-2 rounded-full bg-[#111111] inline-block shadow-[1px_1px_0px_white]"></span>
+					<span class="text-white text-base font-black drop-shadow-[1.5px_1.5px_0px_#111111]">✦</span>
 				</div>
 
-				<!-- Right Comic Action Burst Rays -->
-				<div class="absolute -right-11 sm:-right-13 top-1/2 -translate-y-1/2 pointer-events-none select-none" aria-hidden="true">
-					<svg class="w-10 h-10 overflow-visible" viewBox="0 0 40 40">
-						<line x1="4" y1="20" x2="34" y2="7" stroke="#111111" stroke-width="6" stroke-linecap="round" />
-						<line x1="4" y1="20" x2="34" y2="7" stroke="white" stroke-width="3" stroke-linecap="round" />
-						<line x1="2" y1="20" x2="36" y2="20" stroke="#111111" stroke-width="6" stroke-linecap="round" />
-						<line x1="2" y1="20" x2="36" y2="20" stroke="white" stroke-width="3" stroke-linecap="round" />
-						<line x1="4" y1="20" x2="34" y2="33" stroke="#111111" stroke-width="6" stroke-linecap="round" />
-						<line x1="4" y1="20" x2="34" y2="33" stroke="white" stroke-width="3" stroke-linecap="round" />
+				<!-- Right Comic Action Burst Rays (Chunky Yellow #FFD91A) -->
+				<div class="absolute -right-14 sm:-right-16 top-1/2 -translate-y-1/2 pointer-events-none select-none" aria-hidden="true">
+					<svg class="w-12 h-12 sm:w-14 sm:h-14 overflow-visible" viewBox="0 0 48 48">
+						<line x1="8" y1="18" x2="38" y2="8" stroke="#111111" stroke-width="8" stroke-linecap="round" />
+						<line x1="8" y1="18" x2="38" y2="8" stroke="#FFD91A" stroke-width="4.5" stroke-linecap="round" />
+						<line x1="6" y1="24" x2="40" y2="24" stroke="#111111" stroke-width="8" stroke-linecap="round" />
+						<line x1="6" y1="24" x2="40" y2="24" stroke="#FFD91A" stroke-width="4.5" stroke-linecap="round" />
+						<line x1="8" y1="30" x2="38" y2="40" stroke="#111111" stroke-width="8" stroke-linecap="round" />
+						<line x1="8" y1="30" x2="38" y2="40" stroke="#FFD91A" stroke-width="4.5" stroke-linecap="round" />
 					</svg>
 				</div>
 			</div>
 
 			<!-- Cream Subtitle Capsule Pill (#FFF6E0) -->
-			<div class="relative mt-2.5 z-30">
-				<div class="bg-[#FFF6E0] text-[#111111] px-5 py-1 rounded-full border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] text-xs sm:text-sm font-black tracking-tight flex items-center gap-1.5 rotate-[-0.5deg]">
-					<span>My Toolkit & Superpowers!</span>
-					<span class="text-sm">⚡</span>
+			<div class="relative -mt-2 z-30">
+				<div class="bg-[#FFF6E0] text-[#111111] px-5 py-1 rounded-full border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] text-xs sm:text-sm font-black tracking-tight flex items-center gap-1.5">
+					<span>{t.skills.subtitle}</span>
+					<span class="text-sm">✨</span>
 				</div>
 			</div>
 		</div>
 
-		<!-- ==================== 4. CONTAINED / INSET CAROUSEL VIEWPORT ==================== -->
+		<!-- ==================== 4. INFINITE CIRCULAR CAROUSEL VIEWPORT ==================== -->
 		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 		<div
 			bind:this={viewportEl}
-			class="carousel-viewport w-full max-w-[1052px] mx-auto overflow-hidden relative py-4 px-1 select-none touch-pan-y {isDragging ? 'cursor-grabbing' : 'cursor-grab'}"
+			class="carousel-viewport w-full max-w-[1066px] mx-auto overflow-hidden relative py-4 px-0 select-none touch-pan-y {isDragging ? 'cursor-grabbing' : 'cursor-grab'}"
 			role="region"
 			aria-roledescription="carousel"
 			aria-label="Interactive Skills Carousel"
@@ -482,26 +462,29 @@
 				isFocused = false;
 				restartAutoplayDelayed(2000);
 			}}
-			style={viewportWidth < totalTrackWidth - 30 ? 'mask-image: linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent);' : ''}
+			style={isDragging || virtualIndex !== 4 || viewportWidth < totalTrackWidth ? 'mask-image: linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent);' : ''}
 		>
-			<!-- Carousel Track with bounded sliding -->
+			<!-- Carousel Track with Infinite Circular Sliding -->
 			<div
 				bind:this={trackEl}
-				class="flex items-stretch gap-5 will-change-transform {isTransitioning ? 'transition-transform duration-400 ease-out' : ''}"
+				ontransitionend={handleTransitionEnd}
+				class="carousel-track flex items-stretch gap-[18px] will-change-transform {isTransitioning ? 'transition-transform duration-400 ease-out' : ''}"
 				style="transform: translate3d({trackOffset}px, 0, 0);"
 			>
-				{#each skillsData as skill, i}
+				{#each extendedSkills as skill, i (`${skill.copy}-${skill.origIndex}`)}
+					{@const isDuplicate = skill.copy !== 1}
 					<div
-						class="shrink-0 w-[240px] flex justify-center py-2 px-1"
+						class="shrink-0 w-[250px] flex justify-center py-2"
 						role="group"
 						aria-roledescription="slide"
-						aria-label="{i + 1} dari 4"
+						aria-label="{skill.origIndex + 1} dari 4"
+						aria-hidden={isDuplicate ? 'true' : undefined}
 					>
 						<DomeSkill
 							title={skill.title}
 							iconType={skill.iconType}
 							tags={skill.tags}
-							isActive={i === currentIndex}
+							isActive={skill.origIndex === currentIndex}
 						/>
 					</div>
 				{/each}
@@ -509,8 +492,7 @@
 		</div>
 
 		<!-- ==================== 5. CAROUSEL DOTS INDICATOR ==================== -->
-		<!-- Generous vertical spacing above conveyor belt (~35px clearance) -->
-		<div class="flex items-center justify-center gap-2.5 mt-8 sm:mt-10 mb-2 z-30 relative" role="tablist" aria-label="Skills navigation">
+		<div class="flex items-center justify-center gap-2.5 mt-5 sm:mt-6 mb-1 z-30 relative" role="tablist" aria-label="Skills navigation">
 			{#each skillsData as skill, idx}
 				<button
 					type="button"

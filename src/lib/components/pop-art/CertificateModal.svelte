@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { locale } from '#lib/i18n/locale.js';
+	import { translations } from '#lib/i18n/translations.js';
+
 	export interface CertificateData {
 		title: string;
 		issuer: string;
@@ -17,6 +20,8 @@
 		isOpen: boolean;
 		onClose: () => void;
 	} = $props();
+
+	let t = $derived(translations[$locale]);
 
 	function handleKeydown(e: KeyboardEvent) {
 		if (e.key === 'Escape') onClose();
@@ -49,7 +54,7 @@
 					<span class="size-3 rounded-full border border-[#111111] bg-[#27C93F] inline-block"></span>
 				</div>
 				<span class="font-display font-black text-xs md:text-sm tracking-wider uppercase text-[#111111]">
-					Sertifikat.doc
+					{t.certModal.docTitle}
 				</span>
 				<button
 					onclick={onClose}
@@ -86,7 +91,7 @@
 						onclick={onClose}
 						class="bg-[#FFD928] text-[#111111] border-[2px] border-[#111111] rounded-xl px-6 py-2 text-xs font-black shadow-[2px_2px_0px_#111111] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111] cursor-pointer"
 					>
-						Tutup Jendela
+						{t.certModal.closeWindow}
 					</button>
 				</div>
 			</div>

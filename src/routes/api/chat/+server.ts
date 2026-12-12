@@ -1,211 +1,144 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getHisyamAiSystemInstruction } from '#lib/server/hisyamKnowledge.js';
 
-interface IncomingMessage {
-	role: 'user' | 'model';
-	text: string;
+interface ChatMessage {
+	role: 'user' | 'assistant';
+	content: string;
 }
 
-// In-memory rate limiting map: ip -> array of request timestamps (last 60s)
-const rateLimitMap = new Map<string, number[]>();
-const RATE_LIMIT_WINDOW_MS = 60 * 1000;
-const MAX_REQUESTS_PER_WINDOW = 8;
-const MIN_INTERVAL_MS = 1500; // Minimum 1.5 seconds between messages
+const PORTFOLIO_CONTEXT = `
+Nama: Nesya Ainurrosi (NESYA.DEV)
+Peran: QA (Quality Assurance) & Web Developer, tertarik pada UI/UX Design
+Sekolah: SMK Negeri 71 Jakarta — Jurusan Rekayasa Perangkat Lunak (RPL), 2024 – 2027
+Lokasi: Jakarta, Indonesia
+Email: nesyaainiurrosi@gmail.com
+GitHub: https://github.com/nesyaaini
+LinkedIn: https://linkedin.com/in/nesyaaini
+Instagram: https://instagram.com/nesya.dev
 
-function checkRateLimit(ip: string): { limited: boolean; reason?: 'spam' | 'quota' } {
-	const now = Date.now();
-	const windowStart = now - RATE_LIMIT_WINDOW_MS;
-	const timestamps = (rateLimitMap.get(ip) || []).filter((t) => t > windowStart);
+Keahlian:
+- Pengembangan Web: Laravel, SvelteKit, PHP, Tailwind CSS
+- Pengujian & Pemecahan Masalah: Manual Testing, Test Case & Bug Report, Logika Pemrograman, Debugging, Optimasi
+- Perancangan UI/UX: Figma, Design System, Prototyping
+- Soft Skills: Komunikasi, Kerja Sama Tim, Manajemen Waktu
 
-	// Check if user is clicking too fast (< 1.5s interval)
-	if (timestamps.length > 0) {
-		const lastRequestTime = timestamps[timestamps.length - 1];
-		if (now - lastRequestTime < MIN_INTERVAL_MS) {
-			return { limited: true, reason: 'spam' };
+Pengalaman:
+1. Praktik Kerja Lapangan (PKL) — Quality Assurance (QA) di PT Suiten Inovasi Sukses (Sep – Des 2026): pengujian fungsionalitas web secara manual, menyusun test case, dokumentasi bug report, dan retesting.
+2. Kelas Industri — Konseptor di PT Transpac Makmur Sejahtera (2025 – 2026): merancang konsep sistem dan alur aplikasi web (Sistem E-Presensi Sekolah dan Learning Management System).
+
+Proyek Unggulan (11 Proyek):
+- QA: Web Lobika, Web Ancol Mansion & Ampro
+- Konseptor: Sistem E-Presensi, Learning Management System (LMS)
+- Web Dev: Web Kedai Mamaw (Laravel), Web Indah Bakery (PHP), Web Sepeda (Laravel), Web Toko Kopi (SvelteKit), Web Kasir Makanan (PHP & MySQL), Web Bookstore (Laravel & MySQL), Web Barbershop (Tailwind CSS)
+
+Pencapaian & Sertifikat:
+1. Pelatihan Kampung Inggris Pare (2025)
+2. Sertifikat Frontend Developer — Coding Academy (Februari 2026)
+3. Koordinator Kegiatan GSSI — Gerakan Siswa Siswi Indonesia (Maret 2026)
+`;
+
+function buildLocalFallback(userMsg: string, lang: 'id' | 'en'): string {
+	const q = userMsg.toLowerCase();
+	if (lang === 'en') {
+		if (q.includes('project') || q.includes('work')) {
+			return 'Nesya has worked on 11 featured projects across QA (Web Lobika, Web Ancol Mansion & Ampro), System Concepting (E-Attendance, LMS), and Web Development (Kedai Mamaw, Indah Bakery, Web Sepeda, Toko Kopi, Food POS, Bookstore, Barbershop).\n\n(Note: Add GEMINI_API_KEY in .env to enable full Gemini AI responses.)';
 		}
-	}
-
-	// Check if user exceeded 8 requests per minute
-	if (timestamps.length >= MAX_REQUESTS_PER_WINDOW) {
-		return { limited: true, reason: 'quota' };
-	}
-
-	timestamps.push(now);
-	rateLimitMap.set(ip, timestamps);
-
-	// Clean up old entries periodically
-	if (rateLimitMap.size > 1000) {
-		for (const [key, times] of rateLimitMap.entries()) {
-			const valid = times.filter((t) => t > windowStart);
-			if (valid.length === 0) rateLimitMap.delete(key);
-			else rateLimitMap.set(key, valid);
+		if (q.includes('skill') || q.includes('tech') || q.includes('stack')) {
+			return 'Nesya specializes in Web Development (Laravel, SvelteKit, PHP, Tailwind CSS), QA & Problem Solving (Manual Testing, Test Case & Bug Report, Debugging), UI/UX Design (Figma, Design System, Prototyping), and Soft Skills.\n\n(Note: Add GEMINI_API_KEY in .env to enable full Gemini AI responses.)';
 		}
+		if (q.includes('contact') || q.includes('email') || q.includes('hire')) {
+			return 'You can reach Nesya via email at nesyaainiurrosi@gmail.com, GitHub (github.com/nesyaaini), LinkedIn (linkedin.com/in/nesyaaini), or Instagram (@nesya.dev).\n\n(Note: Add GEMINI_API_KEY in .env to enable full Gemini AI responses.)';
+		}
+		return "Hi! I'm Nesya AI. Nesya Ainurrosi is a Software Engineering (RPL) student at SMKN 71 Jakarta focusing on QA & Web Development. Ask me about her skills, 11 projects, experience, or contact info!\n\n(Note: Add GEMINI_API_KEY in .env to connect live to Google Gemini.)";
 	}
 
-	return { limited: false };
+	if (q.includes('proyek') || q.includes('project') || q.includes('karya')) {
+		return 'Nesya memiliki 11 proyek unggulan di bidang QA (Web Lobika, Web Ancol Mansion & Ampro), Konseptor (Sistem E-Presensi, LMS), dan Web Dev (Web Kedai Mamaw, Indah Bakery, Sepeda, Toko Kopi, Kasir Makanan, Bookstore, Barbershop).\n\n(Catatan: Isi GEMINI_API_KEY di file .env untuk mengaktifkan jawaban penuh dari Google Gemini.)';
+	}
+	if (q.includes('skill') || q.includes('keahlian') || q.includes('bisa')) {
+		return 'Nesya menguasai Pengembangan Web (Laravel, SvelteKit, PHP, Tailwind CSS), Pengujian QA & Pemecahan Masalah (Manual Testing, Test Case & Bug Report, Debugging), Perancangan UI/UX (Figma, Design System, Prototyping), serta Soft Skills.\n\n(Catatan: Isi GEMINI_API_KEY di file .env untuk mengaktifkan jawaban penuh dari Google Gemini.)';
+	}
+	if (q.includes('kontak') || q.includes('hubungi') || q.includes('email')) {
+		return 'Anda dapat menghubungi Nesya melalui email nesyaainiurrosi@gmail.com, GitHub (github.com/nesyaaini), LinkedIn (linkedin.com/in/nesyaaini), atau Instagram (@nesya.dev).\n\n(Catatan: Isi GEMINI_API_KEY di file .env untuk mengaktifkan jawaban penuh dari Google Gemini.)';
+	}
+	return 'Halo! Saya Nesya AI. Nesya Ainurrosi adalah siswi SMKN 71 Jakarta jurusan RPL yang berfokus pada Quality Assurance (QA) & Web Development. Silakan tanya tentang keahlian, pengalaman, 11 proyek, atau kontak Nesya!\n\n(Catatan: Tambahkan GEMINI_API_KEY di file .env untuk menghubungkan ke Google Gemini.)';
 }
 
-export const POST: RequestHandler = async ({ request, getClientAddress }) => {
+export const POST: RequestHandler = async ({ request }) => {
 	try {
-		const clientIp = getClientAddress ? getClientAddress() : 'unknown';
+		const body = (await request.json()) as {
+			messages?: ChatMessage[];
+			locale?: 'id' | 'en';
+		};
+		const lang = body.locale === 'en' ? 'en' : 'id';
+		const messages = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
+		const lastUserMessage = [...messages].reverse().find((m) => m.role === 'user')?.content?.trim() ?? '';
 
-		const body = (await request.json().catch(() => null)) as {
-			messages?: IncomingMessage[];
-			lang?: 'id' | 'en';
-		} | null;
-
-		const lang = body?.lang === 'en' ? 'en' : 'id';
-
-		const rateCheck = checkRateLimit(clientIp);
-		if (rateCheck.limited) {
-			const reply =
-				rateCheck.reason === 'spam'
-					? lang === 'en'
-						? 'Please wait a moment before sending another message.'
-						: 'Mohon tunggu sebentar sebelum mengirim pesan lagi ya.'
-					: lang === 'en'
-						? 'Rate limit exceeded (max 8 messages/min). Please try again in a minute.'
-						: 'Batas pesan tercapai (maks 8 pesan/menit). Silakan tunggu 1 menit.';
-
+		if (!lastUserMessage) {
 			return json(
-				{
-					error: 'Rate limit exceeded',
-					reply
-				},
-				{ status: 429 }
+				{ error: lang === 'en' ? 'Message cannot be empty.' : 'Pesan tidak boleh kosong.' },
+				{ status: 400 }
 			);
 		}
 
-		if (!body || !Array.isArray(body.messages) || body.messages.length === 0) {
-			return json({ error: 'Format pesan tidak valid' }, { status: 400 });
-		}
-
-		// Keep only the last 4 messages to keep context concise, fast, and token-efficient
-		const recentMessages = body.messages.slice(-4).map((msg) => ({
-			role: msg.role === 'user' ? 'user' : 'model',
-			parts: [{ text: String(msg.text || '').trim().slice(0, 250) }]
-		}));
-
-		const lastMsg = recentMessages[recentMessages.length - 1];
-		if (!lastMsg || !lastMsg.parts[0]?.text) {
-			return json({ error: 'Pesan kosong' }, { status: 400 });
-		}
-
-		if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY.trim() === '') {
-			try {
-				process.loadEnvFile?.('.env');
-			} catch {}
-		}
-
-		const apiKey = process.env.GEMINI_API_KEY;
-
-		// Fallback friendly message if API Key has not been added to .env yet
-		if (!apiKey || apiKey.trim() === '' || apiKey.includes('your_gemini_api_key_here')) {
+		const apiKey = process.env.GEMINI_API_KEY?.trim();
+		if (!apiKey) {
 			return json({
-				reply:
-					lang === 'en'
-						? "Hello! I am Nesya'AI. The assistant is ready, but GEMINI_API_KEY is not configured on the server yet."
-						: "Halo! Saya Nesya'AI. Asisten ini sudah siap beroperasi, namun GEMINI_API_KEY belum dikonfigurasi di file .env server.",
+				reply: buildLocalFallback(lastUserMessage, lang),
 				configured: false
 			});
 		}
 
-		const preferredModel = (process.env.GEMINI_MODEL || 'gemini-flash-lite-latest').replace(/['"]/g, '').trim();
-		const candidateModels = Array.from(
-			new Set([preferredModel, 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gemini-3.5-flash-lite'])
+		const model = process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash';
+		const systemPrompt =
+			lang === 'en'
+				? `You are "Nesya AI", a friendly, concise, and helpful portfolio assistant for Nesya Ainurrosi (NESYA.DEV). Answer in natural English based strictly on the portfolio facts below. Keep answers concise (2-4 sentences unless asked for a list).\n\n${PORTFOLIO_CONTEXT}`
+				: `Kamu adalah "Nesya AI", asisten portofolio yang ramah, ringkas, dan membantu untuk Nesya Ainurrosi (NESYA.DEV). Jawab dalam Bahasa Indonesia yang natural berdasarkan data portofolio di bawah ini. Buat jawaban ringkas (2-4 kalimat kecuali diminta daftar).\n\n${PORTFOLIO_CONTEXT}`;
+
+		const contents = messages.map((m) => ({
+			role: m.role === 'assistant' ? 'model' : 'user',
+			parts: [{ text: String(m.content).slice(0, 2000) }]
+		}));
+
+		const geminiRes = await fetch(
+			`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+			{
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					system_instruction: { parts: [{ text: systemPrompt }] },
+					contents,
+					generationConfig: {
+						temperature: 0.7,
+						maxOutputTokens: 512
+					}
+				})
+			}
 		);
 
-		const payload = {
-			system_instruction: {
-				parts: [{ text: getHisyamAiSystemInstruction(lang) }]
-			},
-			contents: recentMessages,
-			generationConfig: {
-				temperature: 0.2, // Low temperature for high speed and direct factual answers
-				topK: 20,
-				topP: 0.8,
-				maxOutputTokens: 200 // Concise responses for sub-second speed and saving token quota
-			}
-		};
-
-		let lastErrorStatus = 500;
-		let lastErrorText = '';
-		let candidate: { content?: { parts?: Array<{ text?: string }> } } | undefined;
-
-		for (const currentModel of candidateModels) {
-			const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${currentModel}:generateContent?key=${apiKey.trim()}`;
-			try {
-				const res = await fetch(endpoint, {
-					method: 'POST',
-					headers: {
-						'Content-Type': 'application/json'
-					},
-					signal: AbortSignal.timeout(8000),
-					body: JSON.stringify(payload)
-				});
-
-				if (res.ok) {
-					const data = await res.json();
-					candidate = data.candidates?.[0];
-					if (candidate?.content?.parts?.[0]?.text) {
-						break;
-					}
-				} else {
-					lastErrorStatus = res.status;
-					lastErrorText = await res.text();
-					console.warn(`Model ${currentModel} failed with status ${res.status}: ${lastErrorText.slice(0, 100)}`);
-				}
-			} catch (e) {
-				console.warn(`Fetch to ${currentModel} failed:`, e);
-			}
-		}
-
-		if (!candidate?.content?.parts?.[0]?.text) {
-			let userFacingError =
-				lang === 'en'
-					? 'Sorry, unable to contact AI service right now. Please try again later.'
-					: 'Maaf, terjadi kendala saat menghubungi layanan AI. Coba sesaat lagi.';
-
-			if (lastErrorStatus === 429) {
-				userFacingError =
-					lang === 'en'
-						? 'AI quota is currently busy. Please wait a few seconds and try again.'
-						: 'Kuota gratis API sedang padat. Silakan tunggu beberapa detik dan coba lagi.';
-			} else if (lastErrorStatus === 400 || lastErrorStatus === 403) {
-				userFacingError =
-					lang === 'en'
-						? 'Gemini API key is invalid or not enabled in Google AI Studio.'
-						: 'API key Gemini tidak valid atau izin belum diaktifkan di Google AI Studio.';
-			}
-
+		if (!geminiRes.ok) {
+			const errText = await geminiRes.text();
+			console.error('Gemini API error:', geminiRes.status, errText);
 			return json(
 				{
-					reply: userFacingError,
-					error: `Gemini API returned status ${lastErrorStatus}: ${lastErrorText.slice(0, 200)}`
+					reply:
+						lang === 'en'
+							? 'Sorry, Nesya AI could not reach Gemini right now. Please check your GEMINI_API_KEY or try again shortly.'
+							: 'Maaf, Nesya AI sedang tidak dapat terhubung ke Gemini. Pastikan GEMINI_API_KEY valid atau coba lagi sebentar lagi.',
+					configured: true
 				},
 				{ status: 502 }
 			);
 		}
 
-		const aiReply =
-			candidate.content.parts[0].text.trim() ||
-			(lang === 'en'
-				? 'Sorry, I could not generate a response right now.'
-				: 'Maaf, saya tidak dapat merumuskan respon saat ini.');
+		const data = await geminiRes.json();
+		const reply =
+			data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
+			buildLocalFallback(lastUserMessage, lang);
 
-		return json({
-			reply: aiReply,
-			configured: true
-		});
-	} catch (err: unknown) {
-		console.error('Chat endpoint error:', err);
-		return json(
-			{
-				reply: 'Terjadi kesalahan sistem internal. Silakan coba kembali nanti.',
-				error: err instanceof Error ? err.message : String(err)
-			},
-			{ status: 500 }
-		);
+		return json({ reply, configured: true });
+	} catch (err) {
+		console.error('Chat route error:', err);
+		return json({ error: 'Internal server error' }, { status: 500 });
 	}
 };

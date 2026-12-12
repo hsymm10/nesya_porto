@@ -107,7 +107,11 @@
 		property="og:description"
 		content="Portofolio resmi Nesya Ainurrosi. Siswi SMK RPL yang berfokus pada Web Development, UI/UX Design, dan Creative Technology."
 	/>
-	<meta property="og:image" content="/images/id_card_preview.png" />
+	<meta property="og:image" content="/images/og-nesya.png" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="NESYA.DEV — Nesya Ainurrosi Pop Art Creative Factory Portfolio" />
 
 	<!-- Twitter / X -->
 	<meta name="twitter:card" content="summary_large_image" />
@@ -115,9 +119,9 @@
 	<meta name="twitter:title" content="NESYA.DEV — Aspiring Software Developer" />
 	<meta
 		name="twitter:description"
-		content="Portofolio resmi Nesya Ainurrosi. Web Development & UI/UX Design Pop Art Creative Factory."
+		content="Portofolio resmi Nesya Ainurrosi. Web Development, Quality Assurance, & UI/UX Design Pop Art Creative Factory."
 	/>
-	<meta name="twitter:image" content="/images/id_card_preview.png" />
+	<meta name="twitter:image" content="/images/og-nesya.png" />
 
 	<!-- Structured Data (JSON-LD) -->
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -->

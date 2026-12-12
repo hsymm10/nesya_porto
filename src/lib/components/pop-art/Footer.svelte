@@ -1,5 +1,9 @@
 <script lang="ts">
+	import { locale } from '#lib/i18n/locale.js';
+	import { translations } from '#lib/i18n/translations.js';
+
 	const currentYear = new Date().getFullYear();
+	let t = $derived(translations[$locale]);
 </script>
 
 <footer class="bg-[#0B1F7A] text-white py-6 px-4 md:px-8 border-t-[3.5px] border-[#111111] select-none relative z-20">
@@ -21,17 +25,19 @@
 			</div>
 		</div>
 
-		<!-- Center: Copyright -->
-		<div class="text-blue-100 text-xs font-bold leading-relaxed">
-			© {currentYear} Nesya Ainurrosi. Built with ❤️, Code, and Creativity.
+		<!-- Center: Copyright with vertical dividers -->
+		<div class="text-blue-100 text-xs font-bold leading-relaxed flex items-center gap-4">
+			<span class="hidden md:inline-block w-[1.5px] h-5 bg-white/30" aria-hidden="true"></span>
+			<span>© {currentYear} {t.footer.builtWith}</span>
+			<span class="hidden md:inline-block w-[1.5px] h-5 bg-white/30" aria-hidden="true"></span>
 		</div>
 
 		<!-- Right: Factory Online Status Badge -->
 		<div class="flex items-center gap-2.5 bg-[#081554] border-[2px] border-[#111111] px-3.5 py-1.5 rounded-full shadow-[2px_2px_0px_#111111]">
-			<!-- Pulsing Green Light -->
-			<span class="size-2.5 rounded-full bg-[#3DE8A8] border border-[#111111] animate-pulse"></span>
+			<!-- Lightning icon -->
+			<span class="text-xs leading-none">⚡</span>
 			<span class="text-[11px] font-mono font-black text-[#3DE8A8] tracking-wider">
-				CREATIVE FACTORY: ONLINE
+				{t.footer.factoryOnline}
 			</span>
 			<!-- 3 Status Dots -->
 			<div class="hidden sm:flex items-center gap-1 ml-1 border-l border-white/20 pl-2">

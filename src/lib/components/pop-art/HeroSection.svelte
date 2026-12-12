@@ -1,13 +1,16 @@
 <script lang="ts">
 	import ConveyorBelt from '#lib/components/pop-art/skills/ConveyorBelt.svelte';
 	import LanyardCard from '#lib/components/pop-art/hero/LanyardCard.svelte';
-	import PopArtSticker from '#lib/components/pop-art/common/PopArtSticker.svelte';
 	import { developerConfig } from '#lib/config/developer.js';
+	import { locale } from '#lib/i18n/locale.js';
+	import { translations } from '#lib/i18n/translations.js';
+
+	let t = $derived(translations[$locale]);
 </script>
 
 <section
 	id="home"
-	class="relative bg-[#1D5FE8] text-white pt-8 pb-0 border-b-[3.5px] border-[#111111] overflow-hidden select-none"
+	class="relative bg-[#1D5FE8] text-white pt-8 pb-0 border-b-[3.5px] border-[#111111] overflow-x-clip select-none"
 >
 	<!-- ==================== 1. BACKGROUND HALFTONE DOTS & WATERMARK ==================== -->
 	<!-- Halftone Dots: Top-Left Dense Pattern -->
@@ -26,10 +29,17 @@
 	<div
 		class="absolute bottom-14 left-6 text-white/10 font-display font-black text-7xl sm:text-8xl md:text-9xl select-none pointer-events-none tracking-wider z-0"
 	>
-		FACTORY
+		PORTFOLIO
 	</div>
 
 	<!-- ==================== 2. CORNER CLOUDS & BACKGROUND SVG DECORATIONS ==================== -->
+	<!-- Top-Left Pink Corner Blob -->
+	<div class="absolute top-0 left-0 pointer-events-none z-0 hidden sm:block" aria-hidden="true">
+		<svg class="w-28 h-20 sm:w-36 sm:h-24" viewBox="0 0 140 90" fill="none">
+			<path d="M 0 0 L 125 0 C 110 28, 75 40, 48 62 C 26 80, 10 82, 0 84 Z" fill="#F472B6" stroke="#111111" stroke-width="3" />
+		</svg>
+	</div>
+
 	<!-- Top Left Pink Burst Star -->
 	<div class="absolute top-10 left-12 hidden md:block pointer-events-none z-10">
 		<svg class="w-16 h-16 text-[#F472B6] drop-shadow-[3px_3px_0px_#111111]" viewBox="0 0 100 100" fill="currentColor">
@@ -61,93 +71,93 @@
 		</svg>
 	</div>
 
-	<!-- Right Margin Interactive Cursor Sticker -->
-	<div class="absolute top-60 right-6 xl:right-10 hidden xl:block pointer-events-none z-10 -rotate-12" aria-hidden="true">
-		<PopArtSticker variant="cursor" class="w-14 h-14" />
-	</div>
-
-	<!-- Fluffy Cartoon Cloud (Lower Left above conveyor) -->
-	<div class="absolute bottom-11 left-0 pointer-events-none z-10 hidden sm:block">
-		<svg class="w-32 h-20 sm:w-40 sm:h-24" viewBox="0 0 120 70" fill="none">
+	<!-- Right Side Floating 3 Icon Badges (</>, UI/UX Palette, QA Bug) connected by dashed line -->
+	<div class="absolute top-52 right-5 xl:right-8 hidden xl:flex flex-col items-center gap-3.5 pointer-events-none z-20" aria-hidden="true">
+		<!-- Dashed connecting curve behind badges -->
+		<svg class="absolute inset-0 w-full h-full overflow-visible pointer-events-none" viewBox="0 0 60 180" fill="none">
 			<path
-				d="M 10 70 C 10 50, 30 35, 45 42 C 50 25, 75 20, 90 35 C 105 30, 120 45, 120 70 Z"
-				fill="#FFF6E0"
-				stroke="#111111"
-				stroke-width="3"
+				d="M 30 16 C 52 55, 8 115, 32 162"
+				stroke="rgba(255,255,255,0.65)"
+				stroke-width="2.5"
+				stroke-dasharray="5 5"
+				stroke-linecap="round"
 			/>
 		</svg>
-	</div>
 
-	<!-- Fluffy Cartoon Cloud with Halftone Dots (Lower Right above conveyor) -->
-	<div class="absolute bottom-11 right-0 pointer-events-none z-10 hidden sm:block">
-		<svg class="w-36 h-22 sm:w-44 sm:h-28" viewBox="0 0 140 80" fill="none">
-			<path
-				d="M 130 80 C 130 55, 110 40, 95 48 C 90 28, 65 24, 50 40 C 35 35, 15 50, 10 80 Z"
-				fill="#FFF6E0"
-				stroke="#111111"
-				stroke-width="3"
-			/>
-			<circle cx="85" cy="55" r="3" fill="#111111" opacity="0.3" />
-			<circle cx="95" cy="55" r="3" fill="#111111" opacity="0.3" />
-			<circle cx="105" cy="55" r="3" fill="#111111" opacity="0.3" />
-			<circle cx="90" cy="65" r="3" fill="#111111" opacity="0.3" />
-			<circle cx="100" cy="65" r="3" fill="#111111" opacity="0.3" />
-		</svg>
-	</div>
-
-	<!-- ==================== 3. LEFT FACTORY ROBOT ARM & CONTROL CONSOLE ==================== -->
-	<div class="absolute left-2 sm:left-4 bottom-11 hidden xl:flex flex-col items-center justify-end pointer-events-none z-20">
-		<!-- Robot Arm SVG with Orange-Yellow Claw Clamp -->
-		<svg class="w-28 h-auto overflow-visible" viewBox="0 0 110 140" fill="none">
-			<!-- Pivot Base on console -->
-			<circle cx="25" cy="125" r="11" fill="#1D5FE8" stroke="#111111" stroke-width="3" />
-			<circle cx="25" cy="125" r="4.5" fill="#FFD91A" stroke="#111111" stroke-width="2" />
-
-			<!-- Lower Beam -->
-			<line x1="25" y1="125" x2="40" y2="65" stroke="#111111" stroke-width="10" stroke-linecap="round" />
-			<line x1="25" y1="125" x2="40" y2="65" stroke="#1D5FE8" stroke-width="6" stroke-linecap="round" />
-			<!-- Hydraulic piston -->
-			<line x1="33" y1="115" x2="44" y2="75" stroke="#111111" stroke-width="3" stroke-linecap="round" />
-			<line x1="33" y1="115" x2="44" y2="75" stroke="#FFD91A" stroke-width="1.5" stroke-linecap="round" />
-
-			<!-- Elbow Joint -->
-			<circle cx="40" cy="65" r="9" fill="#FFD91A" stroke="#111111" stroke-width="3" />
-			<circle cx="40" cy="65" r="3.5" fill="#1D5FE8" stroke="#111111" stroke-width="2" />
-
-			<!-- Upper Beam -->
-			<line x1="40" y1="65" x2="78" y2="38" stroke="#111111" stroke-width="8" stroke-linecap="round" />
-			<line x1="40" y1="65" x2="78" y2="38" stroke="#1D5FE8" stroke-width="5" stroke-linecap="round" />
-
-			<!-- Wrist & Orange-Yellow Claw Clamp -->
-			<circle cx="78" cy="38" r="6" fill="#FFD91A" stroke="#111111" stroke-width="2.5" />
-			<rect x="74" y="38" width="8" height="10" rx="1.5" fill="#CBD5E1" stroke="#111111" stroke-width="2" />
-			<!-- Clamp Fingers -->
-			<path d="M 74 48 Q 62 58 74 68" stroke="#111111" stroke-width="3" fill="none" stroke-linecap="round" />
-			<path d="M 82 48 Q 94 58 82 68" stroke="#111111" stroke-width="3" fill="none" stroke-linecap="round" />
-			<path d="M 74 48 Q 62 58 74 68" stroke="#FF9800" stroke-width="1.5" fill="none" stroke-linecap="round" />
-			<path d="M 82 48 Q 94 58 82 68" stroke="#FF9800" stroke-width="1.5" fill="none" stroke-linecap="round" />
-		</svg>
-
-		<!-- Machine Console in Cream & Pink (#FFF6E0 / #F472B6) -->
-		<div class="w-26 bg-[#FFF6E0] rounded-2xl border-[3px] border-[#111111] shadow-[3.5px_3.5px_0px_#111111] p-2 flex flex-col gap-1.5 -mt-3 z-10">
-			<!-- Blue Screen with </> -->
-			<div class="h-11 bg-[#1D5FE8] rounded-xl border-2 border-[#111111] flex items-center justify-center">
-				<span class="font-mono font-black text-xs text-white">&lt;/&gt;</span>
-			</div>
-			<!-- 3 Round Buttons (Red, Blue, Orange) -->
-			<div class="flex items-center justify-around py-0.5 bg-white/70 rounded-lg border border-[#111111]">
-				<span class="size-2 rounded-full bg-[#EF4444] border border-[#111111]"></span>
-				<span class="size-2 rounded-full bg-[#3B82F6] border border-[#111111]"></span>
-				<span class="size-2 rounded-full bg-[#F97316] border border-[#111111]"></span>
-			</div>
-			<!-- Pink Machine Base with Air Vents -->
-			<div class="bg-[#F472B6] rounded-lg border border-[#111111] p-1 flex flex-col gap-0.5">
-				<div class="h-0.5 bg-[#111111] rounded"></div>
-				<div class="h-0.5 bg-[#111111] rounded"></div>
-				<div class="h-0.5 bg-[#111111] rounded"></div>
-				<div class="h-0.5 bg-[#111111] rounded"></div>
-			</div>
+		<!-- Badge 1: </> Web Dev (Cream) -->
+		<div class="relative size-11 rounded-xl bg-[#FFF6E0] border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] flex items-center justify-center -rotate-6">
+			<span class="font-mono font-black text-xs text-[#111111]">&lt;/&gt;</span>
 		</div>
+
+		<!-- Badge 2: UI/UX Palette (Pink) -->
+		<div class="relative size-11 rounded-xl bg-[#F472B6] border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] flex items-center justify-center rotate-6 -ml-3">
+			<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M12 2a10 10 0 0 0 0 20 2 2 0 0 0 2-2v-1a2 2 0 0 1 2-2h1a4 4 0 0 0 4-4 10 10 0 0 0-9-11z" fill="#FFF6E0" />
+				<circle cx="8.5" cy="10.5" r="1" fill="#111111" />
+				<circle cx="12.5" cy="7.5" r="1" fill="#111111" />
+				<circle cx="16.5" cy="10.5" r="1" fill="#111111" />
+			</svg>
+		</div>
+
+		<!-- Badge 3: QA Bug (Yellow) -->
+		<div class="relative size-11 rounded-xl bg-[#FFD91A] border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] flex items-center justify-center -rotate-3">
+			<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M8 6a4 4 0 0 1 8 0v2H8V6z" fill="#F472B6" />
+				<rect x="7" y="8" width="10" height="10" rx="5" fill="#FFF6E0" />
+				<line x1="12" y1="8" x2="12" y2="18" />
+				<line x1="4" y1="11" x2="7" y2="12" />
+				<line x1="17" y1="12" x2="20" y2="11" />
+				<line x1="4" y1="15" x2="7" y2="15" />
+				<line x1="17" y1="15" x2="20" y2="15" />
+			</svg>
+		</div>
+	</div>
+
+	<!-- ==================== 3. BOTTOM-LEFT CARTOON </> LAPTOP (FROM MOCKUP) ==================== -->
+	<div class="absolute bottom-12 left-3 sm:left-6 pointer-events-none z-20 hidden md:block -rotate-6" aria-hidden="true">
+		<svg class="w-28 lg:w-36 h-auto overflow-visible drop-shadow-[4px_4px_0px_#111111]" viewBox="0 0 140 120" fill="none">
+			<!-- Yellow 3-line Comic Burst above Laptop -->
+			<line x1="42" y1="16" x2="36" y2="4" stroke="#FFD91A" stroke-width="4" stroke-linecap="round" />
+			<line x1="56" y1="12" x2="56" y2="0" stroke="#FFD91A" stroke-width="4" stroke-linecap="round" />
+			<line x1="70" y1="16" x2="78" y2="6" stroke="#FFD91A" stroke-width="4" stroke-linecap="round" />
+
+			<!-- Laptop Screen Outer Frame -->
+			<rect x="22" y="20" width="84" height="58" rx="6" fill="#FFF6E0" stroke="#111111" stroke-width="3.5" />
+			<!-- Dark Blue Screen -->
+			<rect x="28" y="26" width="72" height="46" rx="3" fill="#0B1F7A" stroke="#111111" stroke-width="2.5" />
+			<!-- </> Symbol -->
+			<path
+				d="M 52 44 L 44 50 L 52 56 M 76 44 L 84 50 L 76 56 M 67 41 L 61 59"
+				stroke="#FFF6E0"
+				stroke-width="3.5"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			/>
+
+			<!-- Laptop Keyboard Base (Tilted Perspective) -->
+			<polygon points="22,78 106,78 128,104 12,104" fill="#FFF6E0" stroke="#111111" stroke-width="3.5" stroke-linejoin="round" />
+			<!-- Pink Keyboard Keys Area -->
+			<polygon points="30,83 98,83 110,94 26,94" fill="#F472B6" stroke="#111111" stroke-width="2" stroke-linejoin="round" />
+			<!-- Trackpad -->
+			<rect x="54" y="96" width="22" height="6" rx="1.5" fill="#CBD5E1" stroke="#111111" stroke-width="2" />
+		</svg>
+	</div>
+
+	<!-- Bottom-Right Fluffy Cartoon Cloud with Pink & Yellow Wave Accent (from Mockup) -->
+	<div class="absolute bottom-11 right-0 pointer-events-none z-10 hidden sm:block" aria-hidden="true">
+		<svg class="w-44 h-24 sm:w-56 sm:h-28" viewBox="0 0 220 110" fill="none">
+			<!-- Yellow Wave Layer -->
+			<path d="M 30 110 C 55 82, 95 72, 130 82 L 220 82 L 220 110 Z" fill="#FFD91A" stroke="#111111" stroke-width="3" />
+			<!-- Pink Wave Layer -->
+			<path d="M 65 110 C 90 66, 135 55, 175 68 L 220 68 L 220 110 Z" fill="#F472B6" stroke="#111111" stroke-width="3" />
+			<!-- Cream Cloud Foreground -->
+			<path
+				d="M 220 110 L 95 110 C 95 85, 118 72, 135 80 C 142 54, 174 44, 194 60 C 206 54, 218 64, 220 80 Z"
+				fill="#FFF6E0"
+				stroke="#111111"
+				stroke-width="3.5"
+			/>
+		</svg>
 	</div>
 
 	<!-- ==================== 4. MAIN HERO CONTENT CONTAINER (2 COLUMNS) ==================== -->
@@ -155,8 +165,10 @@
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 			<!-- ==================== LEFT COLUMN: HERO SIGNBOARD CARD (CREAM) ==================== -->
 			<div class="lg:col-span-7 flex flex-col gap-5">
-				<!-- Cream Selection Frame Card with 4 Yellow Corner Square Handles -->
-				<div class="relative bg-[#FFF6E0] text-[#111111] border-[3.5px] border-[#111111] rounded-2xl p-6 sm:p-7 shadow-[6px_6px_0px_#111111]">
+				<!-- Cream Selection Frame Card with Yellow Offset Layer & 4 Corner Handles -->
+				<div class="relative">
+					<div class="absolute -bottom-2 -right-2 inset-0 bg-[#FFD91A] border-[3.5px] border-[#111111] rounded-2xl shadow-[5px_5px_0px_#111111]"></div>
+					<div class="relative bg-[#FFF6E0] text-[#111111] border-[3.5px] border-[#111111] rounded-2xl p-6 sm:p-7 z-10">
 					<!-- 4 Corner Yellow Selection Squares -->
 					<div class="absolute -top-2.5 -left-2.5 size-5 bg-[#FFD91A] border-2 border-[#111111] rounded-xs shadow-[1px_1px_0px_#111111]"></div>
 					<div class="absolute -top-2.5 -right-2.5 size-5 bg-[#FFD91A] border-2 border-[#111111] rounded-xs shadow-[1px_1px_0px_#111111]"></div>
@@ -166,7 +178,7 @@
 					<!-- CV Top Badge -->
 					<div class="inline-flex items-center gap-1.5 bg-[#FFD91A] text-[#111111] font-display font-black text-xs px-3.5 py-1 rounded-md border-2 border-[#111111] shadow-[2px_2px_0px_#111111] mb-3 select-none">
 						<span>▲</span>
-						<span>Curriculum Vitae</span>
+						<span>{t.hero.cvBadge}</span>
 					</div>
 
 					<!-- Big Name Display with Sticker Pop Style & Comic Burst -->
@@ -185,7 +197,7 @@
 
 						<!-- Big Slanted Sticker-Style Name -->
 						<h1
-							class="font-display font-black italic text-4xl sm:text-5xl md:text-6xl tracking-tight leading-none text-white uppercase"
+							class="font-display font-black italic text-[32px] sm:text-5xl md:text-6xl tracking-tight leading-none text-white uppercase"
 							style="
 								-webkit-text-stroke: 2px #111111;
 								text-shadow: 4px 4px 0px #FFD91A, 7px 7px 0px #111111, -2px -2px 0px #111111, 2px -2px 0px #111111, -2px 2px 0px #111111, 2px 2px 0px #111111;
@@ -204,21 +216,23 @@
 
 					<!-- Description Paragraph (High contrast on cream background) -->
 					<p class="mt-3.5 text-xs sm:text-sm text-gray-900 font-medium leading-relaxed max-w-lg">
-						{developerConfig.description}
+						{t.hero.description}
 					</p>
 
 					<!-- Bottom Status & Location Bar in Navy Pills -->
 					<div class="mt-5 pt-3.5 border-t-2 border-[#111111]/20 flex flex-wrap items-center gap-2.5 text-xs font-bold">
 						<div class="bg-[#0B1F7A] text-white border-2 border-[#111111] px-3.5 py-1 rounded-full shadow-[2px_2px_0px_#111111] flex items-center gap-1.5">
-							<span>Status:</span>
-							<span class="text-[#FFD91A] font-black">{developerConfig.status}</span>
+							<span class="text-[#FFD91A] font-mono">&lt;/&gt;</span>
+							<span>{t.hero.statusLabel}</span>
+							<span class="text-[#FFD91A] font-black">{t.hero.statusValue}</span>
 						</div>
-						<span class="text-[#111111] font-black">•</span>
 						<div class="bg-[#0B1F7A] text-white border-2 border-[#111111] px-3.5 py-1 rounded-full shadow-[2px_2px_0px_#111111] flex items-center gap-1.5">
-							<span>Location:</span>
+							<span>📍</span>
+							<span>{t.hero.locationLabel}</span>
 							<span class="text-[#3DE8A8] font-black">{developerConfig.location}</span>
 						</div>
 					</div>
+				</div>
 				</div>
 
 				<!-- Quick CTAs below card -->
@@ -227,15 +241,17 @@
 						href="#projects"
 						class="inline-flex items-center justify-center gap-2 bg-[#FFD91A] text-[#111111] border-[3px] border-[#111111] rounded-full px-6 py-2.5 font-display font-black text-xs sm:text-sm tracking-wider uppercase shadow-[4px_4px_0px_#111111] hover:translate-x-1 hover:translate-y-1 hover:shadow-[1px_1px_0px_#111111] active:translate-x-1.5 active:translate-y-1.5 transition-all cursor-pointer"
 					>
-						<span>⚡</span>
-						<span>LIHAT PROYEK</span>
+						<span>📁</span>
+						<span>{t.hero.ctaProjects}</span>
+						<span>→</span>
 					</a>
 					<a
 						href="#contact"
 						class="inline-flex items-center justify-center gap-2 bg-[#F472B6] text-[#111111] border-[3px] border-[#111111] rounded-full px-6 py-2.5 font-display font-black text-xs sm:text-sm tracking-wider uppercase shadow-[4px_4px_0px_#111111] hover:translate-x-1 hover:translate-y-1 hover:shadow-[1px_1px_0px_#111111] active:translate-x-1.5 active:translate-y-1.5 transition-all cursor-pointer"
 					>
 						<span>✉</span>
-						<span>HUBUNGI SAYA</span>
+						<span>{t.hero.ctaContact}</span>
+						<span>→</span>
 					</a>
 				</div>
 			</div>

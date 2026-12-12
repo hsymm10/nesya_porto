@@ -1,11 +1,16 @@
 <script lang="ts">
+	import { locale } from '#lib/i18n/locale.js';
+	import { translations } from '#lib/i18n/translations.js';
+
 	export interface ProjectData {
 		title: string;
+		category: 'QA' | 'Konseptor' | 'Web Dev';
+		icon: string;
 		description: string;
 		fullDescription: string;
 		tags: string[];
 		features: string[];
-		bannerType: 'uic' | 'presensi' | 'linkku' | 'fitlog';
+		bannerType: 'qa' | 'konseptor' | 'web';
 		thumbnailBg: string;
 		link?: string;
 		github?: string;
@@ -20,6 +25,8 @@
 		isOpen: boolean;
 		onClose: () => void;
 	} = $props();
+
+	let t = $derived(translations[$locale]);
 
 	function handleKeydown(e: KeyboardEvent) {
 		if (e.key === 'Escape') onClose();
@@ -68,35 +75,19 @@
 			<div
 				class="h-36 {project.thumbnailBg} border-b-[2.5px] border-[#111111] p-4 flex items-center justify-center relative overflow-hidden"
 			>
-				{#if project.bannerType === 'uic'}
-					<div
-						class="w-full h-full bg-[#1E1B4B] rounded-xl border-2 border-[#111111] flex items-center justify-center gap-3 p-3 shadow-[3px_3px_0px_#111111]"
-					>
-						<span class="text-3xl">📖</span>
-						<span class="font-mono font-black text-white text-lg tracking-wider">UIC PRESS</span>
+				<div
+					class="w-full h-full bg-[#0F172A]/85 rounded-xl border-2 border-[#111111] flex flex-col items-center justify-center gap-1.5 p-3 shadow-[3px_3px_0px_#111111]"
+				>
+					<div class="flex items-center gap-2.5">
+						<span class="text-3xl">{project.icon}</span>
+						<span class="font-mono font-black text-white text-base sm:text-lg tracking-wider uppercase text-center">
+							{project.title}
+						</span>
 					</div>
-				{:else if project.bannerType === 'presensi'}
-					<div
-						class="w-full h-full bg-[#064E3B] rounded-xl border-2 border-[#111111] flex items-center justify-center gap-3 p-3 shadow-[3px_3px_0px_#111111]"
-					>
-						<span class="text-3xl">📲</span>
-						<span class="font-mono font-black text-white text-lg tracking-wider">E-Presensi</span>
-					</div>
-				{:else if project.bannerType === 'linkku'}
-					<div
-						class="w-full h-full bg-[#312E81] rounded-xl border-2 border-[#111111] flex items-center justify-center gap-3 p-3 shadow-[3px_3px_0px_#111111]"
-					>
-						<span class="text-3xl">🔗</span>
-						<span class="font-mono font-black text-white text-lg tracking-wider">LinkKu</span>
-					</div>
-				{:else if project.bannerType === 'fitlog'}
-					<div
-						class="w-full h-full bg-[#38BDF8] rounded-xl border-2 border-[#111111] flex items-center justify-center gap-3 p-3 shadow-[3px_3px_0px_#111111]"
-					>
-						<span class="text-3xl">🏃</span>
-						<span class="font-mono font-black text-[#111111] text-lg tracking-wider">FITLOG</span>
-					</div>
-				{/if}
+					<span class="bg-[#FFD91A] text-[#111111] border border-[#111111] rounded-full px-2.5 py-0.5 text-[10px] font-mono font-black uppercase">
+						{project.category}
+					</span>
+				</div>
 			</div>
 
 			<!-- Modal Body Content -->
@@ -115,7 +106,7 @@
 					<div
 						class="inline-block bg-[#FFD928] text-[#111111] font-display font-black text-[11px] px-2.5 py-0.5 rounded-md border border-[#111111] shadow-[1px_1px_0px_#111111] mb-2"
 					>
-						FITUR UTAMA
+						{t.projectModal.keyFeatures}
 					</div>
 					<ul class="space-y-1.5 text-xs font-bold text-gray-800">
 						{#each project.features as feature}
@@ -132,7 +123,7 @@
 				<!-- Tech Stack Tags -->
 				<div>
 					<div class="text-[11px] font-black text-gray-600 uppercase tracking-wider mb-1.5">
-						Tech Stack
+						{t.projectModal.techStack}
 					</div>
 					<div class="flex flex-wrap gap-1.5">
 						{#each project.tags as tag}
@@ -151,13 +142,13 @@
 						onclick={onClose}
 						class="bg-[#FFF6E5] text-[#111111] border-[2px] border-[#111111] rounded-xl px-4 py-2 text-xs font-black shadow-[2px_2px_0px_#111111] hover:bg-gray-100 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111] cursor-pointer"
 					>
-						Tutup
+						{t.projectModal.close}
 					</button>
 					<button
 						onclick={onClose}
 						class="bg-[#FFD928] text-[#111111] border-[2px] border-[#111111] rounded-xl px-4 py-2 text-xs font-black shadow-[2px_2px_0px_#111111] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111] cursor-pointer"
 					>
-						⚡ Siap Eksplor
+						{t.projectModal.readyExplore}
 					</button>
 				</div>
 			</div>

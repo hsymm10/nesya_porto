@@ -1,166 +1,162 @@
 <script lang="ts">
 	import HazardStripe from '#lib/components/pop-art/common/HazardStripe.svelte';
-	import SectionHeader from '#lib/components/pop-art/common/SectionHeader.svelte';
 	import WindowCard from '#lib/components/pop-art/common/WindowCard.svelte';
 	import ConveyorBelt from '#lib/components/pop-art/skills/ConveyorBelt.svelte';
-	import SchoolBuilding from '#lib/components/pop-art/SchoolBuilding.svelte';
-	import PopArtSticker from '#lib/components/pop-art/common/PopArtSticker.svelte';
+	import GooglyEyes from '#lib/components/pop-art/skills/GooglyEyes.svelte';
+	import { locale } from '#lib/i18n/locale.js';
+	import { translations } from '#lib/i18n/translations.js';
+
+	let t = $derived(translations[$locale]);
 </script>
 
 <section
 	id="experience"
-	class="relative bg-[#3DE8A8] text-[#111111] border-b-[3.5px] border-[#111111] overflow-hidden select-none"
+	class="relative bg-[#3DE8A8] text-[#111111] border-b-[3.5px] border-[#111111] overflow-x-clip select-none"
 >
-	<!-- Top Caution Hazard Stripe -->
+	<!-- Top Single Caution Hazard Stripe -->
 	<HazardStripe />
 
-	<!-- Background Halftone Dot Pattern (Top Left) -->
+	<!-- Background Halftone Dots Pattern (Top Left & Top Right with smooth radial fade) -->
 	<div
-		class="absolute top-6 left-0 w-64 h-64 pointer-events-none opacity-20"
-		style="background-image: radial-gradient(#111111 2px, transparent 2px); background-size: 14px 14px;"
+		class="absolute top-4 left-0 w-80 h-80 pointer-events-none opacity-20 z-0"
+		aria-hidden="true"
+		style="background-image: radial-gradient(#111111 2px, transparent 2px); background-size: 14px 14px; mask-image: radial-gradient(circle at 0% 0%, black 42%, transparent 78%); -webkit-mask-image: radial-gradient(circle at 0% 0%, black 42%, transparent 78%);"
+	></div>
+	<div
+		class="absolute top-4 right-0 w-80 h-80 pointer-events-none opacity-20 z-0"
+		aria-hidden="true"
+		style="background-image: radial-gradient(#111111 2px, transparent 2px); background-size: 14px 14px; mask-image: radial-gradient(circle at 100% 0%, black 42%, transparent 78%); -webkit-mask-image: radial-gradient(circle at 100% 0%, black 42%, transparent 78%);"
 	></div>
 
-	<!-- Top Left Cartoon Cream Cloud -->
-	<div class="absolute top-10 left-6 hidden lg:flex items-center pointer-events-none opacity-90 z-0">
-		<div class="w-16 h-8 bg-[#FFF6E0] rounded-full border-2 border-[#111111] shadow-[2px_2px_0px_#111111] -mr-4"></div>
-		<div class="w-24 h-12 bg-[#FFF6E0] rounded-full border-2 border-[#111111] shadow-[2px_2px_0px_#111111] -mb-2"></div>
-		<div class="w-14 h-7 bg-[#FFF6E0] rounded-full border-2 border-[#111111] shadow-[2px_2px_0px_#111111] -ml-4"></div>
+	<!-- Top Left Cartoon White Cloud (Clean SVG silhouette matching mockup) -->
+	<div class="absolute top-8 left-4 sm:left-6 hidden lg:block pointer-events-none z-0" aria-hidden="true">
+		<svg class="w-40 h-16 overflow-visible" viewBox="0 0 180 70" fill="none">
+			<path
+				d="M25 54 H155 C167 54 174 46 174 37 C174 28 166 22 155 22 C151 22 147 23 144 25 C138 12 120 5 98 5 C73 5 55 15 50 28 C46 26 41 25 36 25 C22 25 12 32 12 41 C12 48 18 54 25 54 Z"
+				fill="#FFFFFF"
+				stroke="#111111"
+				stroke-width="3"
+				stroke-linejoin="round"
+			/>
+		</svg>
 	</div>
 
-	<!-- Top Right Cartoon Cream Cloud -->
-	<div class="absolute top-10 right-6 hidden lg:flex items-center pointer-events-none opacity-90 z-0">
-		<div class="w-14 h-7 bg-[#FFF6E0] rounded-full border-2 border-[#111111] shadow-[2px_2px_0px_#111111] -mr-3"></div>
-		<div class="w-20 h-10 bg-[#FFF6E0] rounded-full border-2 border-[#111111] shadow-[2px_2px_0px_#111111] -mb-1"></div>
-		<div class="w-16 h-8 bg-[#FFF6E0] rounded-full border-2 border-[#111111] shadow-[2px_2px_0px_#111111] -ml-3"></div>
-	</div>
-
-	<!-- Top Right Corner Badge: ⚙ WORK & STUDY -->
-	<div class="absolute top-9 right-4 sm:right-8 z-30">
+	<!-- Top Right Corner Cloud + Badge: WORK & STUDY -->
+	<div class="absolute top-7 right-4 sm:right-7 z-30 hidden sm:flex items-center justify-end">
+		<!-- Subtle White Cloud behind badge (Matching mockup) -->
+		<svg class="w-40 h-14 absolute -left-8 -top-1 pointer-events-none -z-10" viewBox="0 0 160 60" fill="none" aria-hidden="true">
+			<path
+				d="M22 48 H138 C148 48 154 41 154 33 C154 25 147 20 137 20 C133 20 130 21 127 23 C121 11 105 5 85 5 C63 5 47 14 42 25 C38 23 34 22 29 22 C17 22 9 28 9 36 C9 43 15 48 22 48 Z"
+				fill="#FFFFFF"
+				stroke="#111111"
+				stroke-width="3"
+				stroke-linejoin="round"
+			/>
+		</svg>
 		<div
-			class="bg-[#FFD91A] border-[2.5px] border-[#111111] rounded-full px-3.5 py-1 shadow-[3px_3px_0px_#111111] flex items-center gap-1.5 text-xs font-black uppercase tracking-wider hover:scale-105 transition-transform"
+			class="bg-[#FFD91A] border-[2.5px] border-[#111111] rounded-full px-5 py-1.5 shadow-[3.5px_3.5px_0px_#111111] flex items-center gap-2 text-xs sm:text-sm font-black uppercase tracking-wider hover:scale-105 transition-transform"
 		>
-			<span class="text-sm">⚙</span>
-			<span>WORK & STUDY</span>
+			<svg class="w-4 h-4 text-[#111111]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M12 2L2 7l10 5 10-5-10-5z" />
+				<path d="M2 17l10 5 10-5" />
+				<path d="M2 12l10 5 10-5" />
+			</svg>
+			<span>{t.eduExp.workStudy}</span>
 		</div>
 	</div>
 
-	<!-- Outer Margin Pop-Art Stickers (Smiley Left & Pencil Right) -->
-	<div class="absolute top-32 left-5 xl:left-8 hidden xl:block pointer-events-none z-10 -rotate-12" aria-hidden="true">
-		<PopArtSticker variant="smiley" class="w-14 h-14" />
+	<!-- Outer Margin Pop-Art Stickers from bagian4.webp (Smiley Left & Pencil Right) -->
+	<div class="absolute top-28 left-4 xl:left-7 hidden xl:block pointer-events-none z-10 w-15 xl:w-18" aria-hidden="true">
+		<img src="/images/edu/v2/smiley.png" alt="" class="w-full h-auto object-contain drop-shadow-[2px_2px_0px_rgba(17,17,17,0.15)]" draggable="false" />
 	</div>
-	<div class="absolute top-32 right-6 xl:right-10 hidden xl:block pointer-events-none z-10 rotate-12" aria-hidden="true">
-		<PopArtSticker variant="pencil" class="w-14 h-14" />
+	<div class="absolute top-28 right-5 xl:right-8 hidden xl:block pointer-events-none z-10 w-14 xl:w-16" aria-hidden="true">
+		<img src="/images/edu/v2/pencil.png" alt="" class="w-full h-auto object-contain drop-shadow-[2px_2px_0px_rgba(17,17,17,0.15)]" draggable="false" />
 	</div>
 
-	<!-- Fluffy Cartoon Cloud (Lower Left above conveyor) -->
-	<div class="absolute bottom-11 left-0 pointer-events-none z-10 hidden sm:block">
-		<svg class="w-28 h-18 sm:w-36 sm:h-22" viewBox="0 0 120 70" fill="none">
-			<path
-				d="M 10 70 C 10 50, 30 35, 45 42 C 50 25, 75 20, 90 35 C 105 30, 120 45, 120 70 Z"
-				fill="#FFF6E0"
-				stroke="#111111"
-				stroke-width="3"
-			/>
+	<!-- Small Yellow 4-Point Sparkles (Mid-Left & Mid-Right) -->
+	<div class="absolute top-72 left-6 xl:left-9 hidden xl:block pointer-events-none z-10" aria-hidden="true">
+		<svg class="w-9 h-9" viewBox="0 0 32 32">
+			<path d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z" fill="#FFD91A" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" />
+		</svg>
+	</div>
+	<div class="absolute top-72 right-6 xl:right-9 hidden xl:block pointer-events-none z-10" aria-hidden="true">
+		<svg class="w-9 h-9" viewBox="0 0 32 32">
+			<path d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z" fill="#FFD91A" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" />
 		</svg>
 	</div>
 
-	<!-- Fluffy Cartoon Cloud with Halftone Dots (Lower Right above conveyor) -->
-	<div class="absolute bottom-11 right-0 pointer-events-none z-10 hidden sm:block">
-		<svg class="w-32 h-20 sm:w-40 sm:h-24" viewBox="0 0 140 80" fill="none">
-			<path
-				d="M 130 80 C 130 55, 110 40, 95 48 C 90 28, 65 24, 50 40 C 35 35, 15 50, 10 80 Z"
-				fill="#FFF6E0"
-				stroke="#111111"
-				stroke-width="3"
-			/>
-			<circle cx="85" cy="55" r="3" fill="#111111" opacity="0.3" />
-			<circle cx="95" cy="55" r="3" fill="#111111" opacity="0.3" />
-			<circle cx="105" cy="55" r="3" fill="#111111" opacity="0.3" />
-			<circle cx="90" cy="65" r="3" fill="#111111" opacity="0.3" />
-			<circle cx="100" cy="65" r="3" fill="#111111" opacity="0.3" />
-		</svg>
+	<!-- LEFT FACTORY DECORATION: Lamp + Book Stack + Cloud from bagian4.webp (Flush on conveyor) -->
+	<div
+		class="absolute left-0 bottom-[48px] hidden xl:block pointer-events-none z-30 w-[165px] min-[1360px]:w-[190px] 2xl:w-[215px]"
+		aria-hidden="true"
+	>
+		<img src="/images/edu/v2/left_lamp_books.png" alt="" class="w-full h-auto object-contain object-left-bottom" draggable="false" />
 	</div>
 
-	<!-- LEFT FACTORY DECORATION: Robot Arm + Crate + Books Stack (Resting directly on conveyor) -->
-	<div class="absolute left-2 sm:left-4 bottom-11 hidden xl:flex flex-col items-center justify-end pointer-events-none z-20">
-		<svg class="w-24 h-auto overflow-visible" viewBox="0 0 100 130" fill="none">
-			<!-- Arm Base -->
-			<circle cx="20" cy="115" r="10" fill="#1D5FE8" stroke="#111111" stroke-width="2.5" />
-			<line x1="20" y1="115" x2="35" y2="60" stroke="#111111" stroke-width="8" stroke-linecap="round" />
-			<line x1="20" y1="115" x2="35" y2="60" stroke="#1D5FE8" stroke-width="5" stroke-linecap="round" />
-			<!-- Elbow Joint -->
-			<circle cx="35" cy="60" r="8" fill="#FFD91A" stroke="#111111" stroke-width="2.5" />
-			<line x1="35" y1="60" x2="70" y2="35" stroke="#111111" stroke-width="7" stroke-linecap="round" />
-			<line x1="35" y1="60" x2="70" y2="35" stroke="#1D5FE8" stroke-width="4" stroke-linecap="round" />
-			<!-- Wrist & Claw -->
-			<circle cx="70" cy="35" r="5" fill="#FFD91A" stroke="#111111" stroke-width="2" />
-			<path d="M 68 40 Q 60 50 68 58" stroke="#111111" stroke-width="2.5" fill="none" stroke-linecap="round" />
-			<path d="M 74 40 Q 82 50 74 58" stroke="#111111" stroke-width="2.5" fill="none" stroke-linecap="round" />
-			<!-- Crate </> -->
-			<g transform="translate(58, 56)">
-				<rect x="0" y="0" width="22" height="22" rx="3" fill="#1D5FE8" stroke="#111111" stroke-width="2" />
-				<text x="11" y="15" text-anchor="middle" font-family="monospace" font-weight="900" font-size="9" fill="white">&lt;/&gt;</text>
-			</g>
-		</svg>
-
-		<!-- Book Stack at Base -->
-		<div class="flex flex-col items-center -space-y-1 w-24 -mt-2">
-			<!-- Top Book (Pink) -->
-			<div class="w-18 h-4 bg-[#F472B6] rounded border-2 border-[#111111] shadow-[1.5px_1.5px_0px_#111111]"></div>
-			<!-- Middle Book (Yellow) -->
-			<div class="w-22 h-4.5 bg-[#FFD91A] rounded border-2 border-[#111111] shadow-[1.5px_1.5px_0px_#111111]"></div>
-			<!-- Bottom Book (Blue) -->
-			<div class="w-24 h-5 bg-[#1D5FE8] rounded border-2 border-[#111111] shadow-[2px_2px_0px_#111111]"></div>
-		</div>
-	</div>
-
-	<!-- RIGHT FACTORY DECORATION: Big Yellow Gear + Control Console (Resting directly on conveyor) -->
-	<div class="absolute right-2 sm:right-4 bottom-11 hidden xl:flex flex-col items-center justify-end pointer-events-none z-20">
-		<!-- Big Yellow Gear SVG -->
-		<svg class="w-20 h-20 text-[#FFD91A] animate-spin" style="animation-duration: 20s;" viewBox="0 0 100 100" fill="currentColor">
-			<path
-				d="M45 5h10v12a35 35 0 0 1 10 4l9-9 7 7-9 9a35 35 0 0 1 4 10h12v10H76a35 35 0 0 1-4 10l9 9-7 7-9-9a35 35 0 0 1-10 4v12H45V88a35 35 0 0 1-10-4l-9 9-7-7 9-9a35 35 0 0 1-4-10H12V47h12a35 35 0 0 1 4-10l-9-9 7-7 9 9a35 35 0 0 1 10-4V5z"
-				stroke="#111111"
-				stroke-width="3"
-			/>
-			<circle cx="50" cy="50" r="16" fill="#3DE8A8" stroke="#111111" stroke-width="3" />
-			<circle cx="50" cy="50" r="6" fill="#111111" />
-		</svg>
-
-		<!-- Lower Control Console Machine -->
-		<div class="w-24 bg-[#FFF6E0] rounded-xl border-[3px] border-[#111111] shadow-[3px_3px_0px_#111111] p-2 flex flex-col gap-1.5 -mt-3 z-10">
-			<!-- Blue Screen with </> -->
-			<div class="h-10 bg-[#1D5FE8] rounded-lg border-2 border-[#111111] flex items-center justify-center">
-				<span class="font-mono font-black text-xs text-white">&lt;/&gt;</span>
-			</div>
-			<!-- 3 Status Buttons -->
-			<div class="flex items-center justify-around py-0.5 bg-white/70 rounded border border-[#111111]">
-				<span class="size-2 rounded-full bg-[#22C55E] border border-[#111111]"></span>
-				<span class="size-2 rounded-full bg-[#EAB308] border border-[#111111]"></span>
-				<span class="size-2 rounded-full bg-[#EF4444] border border-[#111111]"></span>
-			</div>
-			<!-- Air Vents -->
-			<div class="flex flex-col gap-0.5 px-2">
-				<div class="h-0.5 bg-[#111111]/30 rounded"></div>
-				<div class="h-0.5 bg-[#111111]/30 rounded"></div>
-				<div class="h-0.5 bg-[#111111]/30 rounded"></div>
-			</div>
-		</div>
+	<!-- RIGHT FACTORY DECORATION: </> Monitor + Yellow Gear + Cloud from bagian4.webp (Flush on conveyor) -->
+	<div
+		class="absolute right-0 bottom-[48px] hidden xl:block pointer-events-none z-30 w-[195px] min-[1360px]:w-[225px] 2xl:w-[255px]"
+		aria-hidden="true"
+	>
+		<img src="/images/edu/v2/right_console_gear.png" alt="" class="w-full h-auto object-contain object-right-bottom" draggable="false" />
 	</div>
 
 	<!-- Section Container -->
-	<div class="max-w-[1080px] xl:max-w-[1140px] mx-auto px-4 sm:px-6 pt-8 pb-12 relative z-20">
-		<!-- Section Header -->
-		<SectionHeader
-			title="EDUCATION & EXPERIENCE"
-			subtitle="My Learning & Work Journey! 🚀"
-			pillBg="#FFD91A"
-			textColor="#111111"
-			hasRivets={true}
-		/>
+	<div class="max-w-[1100px] xl:max-w-[1160px] mx-auto px-4 sm:px-6 pt-6 pb-14 relative z-20">
+		<!-- Section Header (Pink Pill matching mockup) -->
+		<div class="flex flex-col items-center relative">
+			<div class="z-30 scale-115">
+				<GooglyEyes />
+			</div>
+
+			<div class="relative flex items-center justify-center mt-0 sm:-mt-1.5 max-w-full">
+				<!-- Left Yellow Comic Action Burst Rays -->
+				<div class="hidden min-[420px]:block absolute -left-9 sm:-left-14 lg:-left-16 top-1/2 -translate-y-1/2 pointer-events-none select-none" aria-hidden="true">
+					<svg class="w-8 h-8 sm:w-12 sm:h-12 overflow-visible" viewBox="0 0 48 48">
+						<line x1="40" y1="18" x2="8" y2="7" stroke="#111111" stroke-width="8.5" stroke-linecap="round" />
+						<line x1="40" y1="18" x2="8" y2="7" stroke="#FFD91A" stroke-width="4.5" stroke-linecap="round" />
+						<line x1="42" y1="24" x2="6" y2="24" stroke="#111111" stroke-width="8.5" stroke-linecap="round" />
+						<line x1="42" y1="24" x2="6" y2="24" stroke="#FFD91A" stroke-width="4.5" stroke-linecap="round" />
+						<line x1="40" y1="30" x2="8" y2="41" stroke="#111111" stroke-width="8.5" stroke-linecap="round" />
+						<line x1="40" y1="30" x2="8" y2="41" stroke="#FFD91A" stroke-width="4.5" stroke-linecap="round" />
+					</svg>
+				</div>
+
+				<!-- Pink Pill Header -->
+				<div class="relative bg-[#F472B6] px-5 sm:px-10 lg:px-16 py-2 sm:py-3.5 rounded-full border-[3.5px] border-[#111111] shadow-[5px_5px_0px_#111111] z-20">
+					<h2
+						class="font-display font-black italic text-base sm:text-2xl lg:text-[40px] tracking-wider uppercase m-0 leading-none flex flex-wrap items-center justify-center gap-x-2"
+						style="-webkit-text-stroke: 4px #111111; paint-order: stroke fill; text-shadow: 3px 3px 0px #111111;"
+					>
+						<span class="text-white">{t.eduExp.titleLeft}</span>
+						<span class="text-[#FFD91A]">{t.eduExp.titleRight}</span>
+					</h2>
+				</div>
+
+				<!-- Right Yellow Comic Action Burst Rays -->
+				<div class="hidden min-[420px]:block absolute -right-9 sm:-right-14 lg:-right-16 top-1/2 -translate-y-1/2 pointer-events-none select-none" aria-hidden="true">
+					<svg class="w-9 h-9 sm:w-13 sm:h-13 overflow-visible" viewBox="0 0 48 48">
+						<line x1="8" y1="18" x2="40" y2="7" stroke="#111111" stroke-width="8.5" stroke-linecap="round" />
+						<line x1="8" y1="18" x2="40" y2="7" stroke="#FFD91A" stroke-width="4.5" stroke-linecap="round" />
+						<line x1="6" y1="24" x2="42" y2="24" stroke="#111111" stroke-width="8.5" stroke-linecap="round" />
+						<line x1="6" y1="24" x2="42" y2="24" stroke="#FFD91A" stroke-width="4.5" stroke-linecap="round" />
+						<line x1="8" y1="30" x2="40" y2="41" stroke="#111111" stroke-width="8.5" stroke-linecap="round" />
+						<line x1="8" y1="30" x2="40" y2="41" stroke="#FFD91A" stroke-width="4.5" stroke-linecap="round" />
+					</svg>
+				</div>
+			</div>
+
+			<!-- Cream Subtitle Pill -->
+			<div class="relative -mt-2 z-30">
+				<div class="bg-[#FFF6E0] text-[#111111] px-6 py-1 rounded-full border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] text-xs sm:text-sm font-black tracking-tight flex items-center gap-1.5">
+					<span>{t.eduExp.subtitle}</span>
+					<span class="text-sm">🚀</span>
+				</div>
+			</div>
+		</div>
 
 		<!-- Content Grid -->
-		<div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch relative">
+		<div class="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch relative">
 			<!-- LEFT CARD: EDUCATION -->
 			<div class="lg:col-span-5 flex flex-col">
 				<WindowCard
@@ -172,39 +168,44 @@
 				>
 					<div class="flex flex-col gap-3.5">
 						<!-- School Header -->
-						<div class="flex items-start gap-3">
+						<div class="flex items-start gap-3.5">
 							<div
-								class="size-12 rounded-xl bg-[#F472B6] border-2 border-[#111111] flex items-center justify-center text-2xl shadow-[2px_2px_0px_#111111] shrink-0"
+								class="size-15 rounded-xl bg-[#FFD91A] border-[2.5px] border-[#111111] flex items-center justify-center text-3xl shadow-[2.5px_2.5px_0px_#111111] shrink-0"
 							>
 								🏫
 							</div>
 							<div>
-								<h3 class="font-display font-black text-base sm:text-lg text-[#111111] leading-tight">
+								<h3 class="font-display font-black text-lg sm:text-[22px] text-[#111111] leading-tight">
 									SMK Negeri 71 Jakarta
 								</h3>
-								<p class="text-xs font-bold text-gray-700 mt-0.5">
-									Rekayasa Perangkat Lunak (RPL)
+								<p class="text-xs sm:text-sm font-bold text-gray-800 mt-0.5">
+									{t.eduExp.major}
 								</p>
 							</div>
 						</div>
 
 						<!-- Year Badge -->
 						<div
-							class="inline-flex items-center gap-1.5 bg-[#FFD91A] border-2 border-[#111111] rounded-full px-3 py-0.5 text-xs font-black w-fit shadow-[1.5px_1.5px_0px_#111111]"
+							class="inline-flex items-center gap-1.5 bg-[#FFD91A] border-2 border-[#111111] rounded-full px-3.5 py-0.5 text-xs font-black w-fit shadow-[2px_2px_0px_#111111]"
 						>
 							<span>📅</span>
-							<span>2024 - 2027 (Perkiraan Lulus)</span>
+							<span>2024 – 2027</span>
 						</div>
 
 						<!-- Description -->
-						<p class="text-xs sm:text-xs text-gray-800 font-medium leading-relaxed">
-							Mempelajari pengembangan perangkat lunak, basis data, rekayasa web, dan manajemen proyek IT secara komprehensif.
+						<p class="text-xs sm:text-[13.5px] text-[#111111]/90 font-medium leading-relaxed">
+							{t.eduExp.eduDesc}
 						</p>
 					</div>
 
-					<!-- School Cartoon Building Illustration -->
-					<div class="mt-4 pt-3 border-t-2 border-[#111111]/15 flex justify-center">
-						<SchoolBuilding class="scale-95" />
+					<!-- School Cartoon Building Illustration from bagian4.webp -->
+					<div class="mt-4 flex justify-center">
+						<img
+							src="/images/edu/v2/school_building.png"
+							alt="Ilustrasi SMK Negeri 71 Jakarta"
+							class="w-full max-w-[330px] sm:max-w-[360px] h-auto object-contain"
+							draggable="false"
+						/>
 					</div>
 				</WindowCard>
 			</div>
@@ -216,87 +217,64 @@
 					titleBarBg="#F472B6"
 					icon="💼"
 					class="h-full"
-					bodyClass="justify-between"
+					bodyClass="justify-center"
 				>
-					<div class="flex flex-col divide-y-2 divide-[#111111]/15 gap-3.5">
+					<div class="flex flex-col divide-y-2 divide-[#111111]/15 gap-6">
 						<!-- Item 1: PKL QA -->
 						<div class="flex items-start justify-between gap-3 pt-1 first:pt-0">
-							<div class="flex items-start gap-3">
-								<div
-									class="size-11 rounded-xl bg-[#FFD91A] border-2 border-[#111111] flex items-center justify-center text-xl shrink-0 shadow-[2px_2px_0px_#111111]"
-								>
-									💼
-								</div>
+							<div class="flex items-start gap-4">
+								<img
+									src="/images/edu/v2/icon_laptop.png"
+									alt=""
+									class="size-15 sm:size-16 object-contain shrink-0"
+									draggable="false"
+								/>
 								<div>
-									<h4 class="font-display font-black text-sm text-[#111111] leading-tight">
-										Praktik Kerja Lapangan (PKL)
+									<h4 class="font-display font-black text-sm sm:text-base text-[#111111] leading-snug">
+										{t.eduExp.exp1Title}
 									</h4>
-									<div class="text-xs font-black text-[#1D5FE8]">
-										Quality Assurance (QA)
+									<div class="text-xs sm:text-sm font-black text-[#1D5FE8] mt-0.5">
+										PT Suiten Inovasi Sukses
 									</div>
-									<p class="text-xs text-gray-700 font-medium mt-1 leading-relaxed">
-										Melakukan pengujian fitur web, menyusun skenario, mencatat bug, dan memastikan standar kualitas perangkat lunak.
+									<p class="text-xs sm:text-[13.5px] text-[#111111]/85 font-medium mt-2 leading-relaxed">
+										{t.eduExp.exp1Desc}
 									</p>
 								</div>
 							</div>
 							<span
-								class="bg-[#F472B6] border-2 border-[#111111] text-[10px] font-black px-2.5 py-0.5 rounded-full shrink-0 shadow-[1px_1px_0px_#111111]"
+								class="bg-[#F472B6] border-2 border-[#111111] text-[10px] sm:text-xs font-black px-3 py-0.5 rounded-full shrink-0 shadow-[1.5px_1.5px_0px_#111111] inline-flex items-center gap-1 whitespace-nowrap"
 							>
-								Jan - Jun 2026
+								<span>📅</span>
+								<span>{t.eduExp.exp1Date}</span>
 							</span>
 						</div>
 
-						<!-- Item 2: Wakil Koordinator Acara -->
-						<div class="flex items-start justify-between gap-3 pt-3.5">
-							<div class="flex items-start gap-3">
-								<div
-									class="size-11 rounded-xl bg-[#38BDF8] border-2 border-[#111111] flex items-center justify-center text-xl shrink-0 shadow-[2px_2px_0px_#111111]"
-								>
-									👥
-								</div>
+						<!-- Item 2: Kelas Industri — Konseptor -->
+						<div class="flex items-start justify-between gap-3 pt-6">
+							<div class="flex items-start gap-4">
+								<img
+									src="/images/edu/v2/icon_team_blue.png"
+									alt=""
+									class="size-15 sm:size-16 object-contain shrink-0"
+									draggable="false"
+								/>
 								<div>
-									<h4 class="font-display font-black text-sm text-[#111111] leading-tight">
-										Wakil Koordinator Acara - Dies Natalis
+									<h4 class="font-display font-black text-sm sm:text-base text-[#111111] leading-snug">
+										{t.eduExp.exp2Title}
 									</h4>
-									<div class="text-xs font-bold text-gray-700">
-										SMK Negeri 71 Jakarta
+									<div class="text-xs sm:text-sm font-black text-[#1D5FE8] mt-0.5">
+										PT Transpac Makmur Sejahtera (SMK Negeri 71 Jakarta)
 									</div>
-									<p class="text-xs text-gray-700 font-medium mt-1 leading-relaxed">
-										Mengatur alur jalannya acara, memimpin koordinasi dengan pihak eksternal, serta memastikan seluruh aspek operasional berjalan lancar.
+									<p class="text-xs sm:text-[13.5px] text-[#111111]/85 font-medium mt-2 leading-relaxed">
+										{t.eduExp.exp2Desc}
 									</p>
 								</div>
 							</div>
 							<span
-								class="bg-[#F472B6] border-2 border-[#111111] text-[10px] font-black px-2.5 py-0.5 rounded-full shrink-0 shadow-[1px_1px_0px_#111111]"
+								class="bg-[#F472B6] border-2 border-[#111111] text-[10px] sm:text-xs font-black px-3 py-0.5 rounded-full shrink-0 shadow-[1.5px_1.5px_0px_#111111] inline-flex items-center gap-1 whitespace-nowrap"
 							>
-								Okt 2025
-							</span>
-						</div>
-
-						<!-- Item 3: Anggota Aktif GSSI -->
-						<div class="flex items-start justify-between gap-3 pt-3.5">
-							<div class="flex items-start gap-3">
-								<div
-									class="size-11 rounded-xl bg-[#C084FC] border-2 border-[#111111] flex items-center justify-center text-xl shrink-0 shadow-[2px_2px_0px_#111111]"
-								>
-									⭐
-								</div>
-								<div>
-									<h4 class="font-display font-black text-sm text-[#111111] leading-tight">
-										Anggota Aktif - GSSI
-									</h4>
-									<div class="text-xs font-bold text-gray-700">
-										Gerakan Siswa Siswi Indonesia
-									</div>
-									<p class="text-xs text-gray-700 font-medium mt-1 leading-relaxed">
-										Berpartisipasi aktif dalam program pengembangan diri, pelatihan kepemimpinan, dan proyek kolaboratif antar siswa se-Indonesia.
-									</p>
-								</div>
-							</div>
-							<span
-								class="bg-[#F472B6] border-2 border-[#111111] text-[10px] font-black px-2.5 py-0.5 rounded-full shrink-0 shadow-[1px_1px_0px_#111111]"
-							>
-								2025 - Sekarang
+								<span>📅</span>
+								<span>{t.eduExp.exp2Date}</span>
 							</span>
 						</div>
 					</div>

@@ -1,19 +1,24 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { locale, setLocale } from '#lib/i18n/locale.js';
+	import { translations } from '#lib/i18n/translations.js';
+	import { getLenisInstance } from '#lib/lenis.js';
 
 	let isAudioOn = $state(false);
 	let mobileMenuOpen = $state(false);
 	let activeSection = $state('home');
 
-	const navItems = [
-		{ label: 'HOME', id: 'home', href: '#home' },
-		{ label: 'ABOUT', id: 'about', href: '#about' },
-		{ label: 'SKILLS', id: 'skills', href: '#skills' },
-		{ label: 'EXPERIENCE', id: 'experience', href: '#experience' },
-		{ label: 'PROJECTS', id: 'projects', href: '#projects' },
-		{ label: 'ACHIEVEMENTS', id: 'achievements', href: '#achievements' },
-		{ label: 'CONTACT', id: 'contact', href: '#contact' }
-	];
+	let t = $derived(translations[$locale]);
+
+	let navItems = $derived([
+		{ label: t.nav.home, id: 'home', href: '#home' },
+		{ label: t.nav.about, id: 'about', href: '#about' },
+		{ label: t.nav.skills, id: 'skills', href: '#skills' },
+		{ label: t.nav.experience, id: 'experience', href: '#experience' },
+		{ label: t.nav.projects, id: 'projects', href: '#projects' },
+		{ label: t.nav.achievements, id: 'achievements', href: '#achievements' },
+		{ label: t.nav.contact, id: 'contact', href: '#contact' }
+	]);
 
 	function toggleAudio() {
 		isAudioOn = !isAudioOn;
@@ -45,7 +50,12 @@
 		const targetId = href.replace('#', '');
 		const targetEl = document.getElementById(targetId);
 		if (targetEl) {
-			targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			const lenis = getLenisInstance();
+			if (lenis) {
+				lenis.scrollTo(targetEl, { offset: -64 });
+			} else {
+				targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			}
 			activeSection = targetId;
 			closeMobileMenu();
 		}
@@ -101,13 +111,13 @@
 		</a>
 
 		<!-- Center: Desktop Navigation Links with Pink Active Pill -->
-		<nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-xs font-black tracking-wider text-[#111111]">
+		<nav class="hidden lg:flex items-center gap-0.5 xl:gap-1.5 text-[11px] xl:text-xs font-black tracking-wide xl:tracking-wider text-[#111111]">
 			{#each navItems as item}
 				{@const isActive = activeSection === item.id}
 				<a
 					href={item.href}
 					onclick={(e) => scrollToSection(e, item.href)}
-					class="px-3 py-1.5 rounded-full transition-all duration-150 {isActive
+					class="px-2 xl:px-3 py-1.5 rounded-full transition-all duration-150 whitespace-nowrap {isActive
 						? 'bg-[#F472B6] text-white border-[2px] border-[#111111] shadow-[2px_2px_0px_#111111]'
 						: 'text-[#111111] hover:bg-[#FFF6E0] border border-transparent hover:border-[#111111] hover:shadow-[1.5px_1.5px_0px_#111111] active:translate-y-0.5'}"
 				>
@@ -117,7 +127,35 @@
 		</nav>
 
 		<!-- Right Action Controls -->
-		<div class="flex items-center gap-3">
+		<div class="flex items-center gap-2 sm:gap-2.5">
+			<!-- Language Switcher Pill: ID | EN -->
+			<div
+				class="bg-[#FFF6E0] border-[2.5px] border-[#111111] shadow-[2px_2px_0px_#111111] rounded-full p-0.5 flex items-center gap-0.5"
+				role="group"
+				aria-label="Language switcher"
+			>
+				<button
+					type="button"
+					onclick={() => setLocale('id')}
+					aria-pressed={$locale === 'id'}
+					class="px-2 py-1 rounded-full text-[11px] font-black leading-none transition-all cursor-pointer {$locale === 'id'
+						? 'bg-[#1D5FE8] text-white'
+						: 'text-[#111111]/70 hover:text-[#111111]'}"
+				>
+					ID
+				</button>
+				<button
+					type="button"
+					onclick={() => setLocale('en')}
+					aria-pressed={$locale === 'en'}
+					class="px-2 py-1 rounded-full text-[11px] font-black leading-none transition-all cursor-pointer {$locale === 'en'
+						? 'bg-[#1D5FE8] text-white'
+						: 'text-[#111111]/70 hover:text-[#111111]'}"
+				>
+					EN
+				</button>
+			</div>
+
 			<!-- Vertical Divider Line (Desktop) -->
 			<div class="hidden sm:block w-[2.5px] h-6 bg-[#111111] rounded-full opacity-60"></div>
 
@@ -135,11 +173,11 @@
 			<a
 				href="#contact"
 				onclick={(e) => scrollToSection(e, '#contact')}
-				class="hidden sm:inline-flex items-center gap-1.5 bg-[#F472B6] text-[#111111] border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] px-4 py-1.5 rounded-full text-xs font-black hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111] active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111] transition-all cursor-pointer"
-				title="Hubungi Nesya"
+				class="hidden sm:inline-flex items-center gap-1.5 bg-[#F472B6] text-[#111111] border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] px-3 xl:px-4 py-1.5 rounded-full text-[11px] xl:text-xs font-black whitespace-nowrap hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111] active:translate-y-0.5 active:shadow-[1px_1px_0px_#111111] transition-all cursor-pointer"
+				title={t.nav.contactTitle}
 			>
 				<span>✉</span>
-				<span class="tracking-wide">LET'S TALK</span>
+				<span class="tracking-wide">{t.nav.letsTalk}</span>
 			</a>
 
 			<!-- Mobile Hamburger Toggle -->
@@ -179,7 +217,7 @@
 					onclick={(e) => scrollToSection(e, '#contact')}
 					class="mt-2 text-xs font-black tracking-wider px-3.5 py-2.5 rounded-xl bg-[#F472B6] text-[#111111] border-2 border-[#111111] shadow-[2px_2px_0px_#111111] text-center"
 				>
-					✉ LET'S TALK
+					✉ {t.nav.letsTalk}
 				</a>
 			</div>
 		</div>
